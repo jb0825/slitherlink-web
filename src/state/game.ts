@@ -77,7 +77,7 @@ export interface GameState {
   readonly elapsedMs: number;
   /** 타이머가 돌고 있으면 시작 시각(ms), 멈춰 있으면 null. 저장하지 않는다 */
   readonly timerStartedAt: number | null;
-  /** 통계 중복 집계 방지 플래그 (§12.2). 통계 증가와 함께 켠다(applyStats). 초기화로 되돌리지 않는다 */
+  /** 통계 중복 집계 방지 플래그 (§12.2). 통계 증가와 함께 켠다(applyStats). 초기화로는 되돌리지 않고, 다시 풀기(§3.11)로만 되돌린다 */
   readonly playCounted: boolean;
   readonly clearCounted: boolean;
 }
@@ -243,6 +243,17 @@ export function resetGame(state: GameState, now: number): GameState {
     elapsedMs: 0,
     timerStartedAt: state.timerStartedAt == null ? null : now,
   };
+}
+
+/**
+ * 다시 풀기 (§3.11): 종료된(`cleared`/`revealed`) 퍼즐을 같은 퍼즐로 처음부터.
+ * 변 상태(정답 선 포함)를 비우고 경과 0, `playing`, 타이머 시작.
+ * 새 시도이므로 통계 플래그를 되돌린다(첫 입력 시 플레이 +1, 클리어 시 클리어 +1, §12.2).
+ * `playing`이면 그대로 돌려준다(진행 중 퍼즐은 초기화 §3.6을 쓴다).
+ */
+export function replayGame(state: GameState, now: number): GameState {
+  if (state.status === "playing") return state;
+  return createGame(state.puzzle, now);
 }
 
 // ---------------------------------------------------------------------------

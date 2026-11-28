@@ -134,6 +134,22 @@ describe("집계 규칙 (§12.2 표)", () => {
     expect(countsOf(r.stats, 5, "easy")).toEqual({ played: 1, cleared: 1 });
   });
 
+  it("다시 풀기(플래그 false) 뒤 첫 입력 → 플레이 +1, 클리어 → 클리어 +1 (§3.11 새 시도)", () => {
+    const before = recordClear(recordPlay(emptyStats(), 5, "easy"), 5, "easy");
+    const replayed = countProgress(before, { ...fresh, marked: false });
+    expect(replayed.changed).toBe(false);
+    const drawn = countProgress(before, { ...fresh, marked: true });
+    expect(drawn).toMatchObject({ changed: true, playCounted: true, clearCounted: false });
+    expect(countsOf(drawn.stats, 5, "easy")).toEqual({ played: 2, cleared: 1 });
+    const cleared = countProgress(drawn.stats, {
+      ...fresh,
+      marked: true,
+      cleared: true,
+      playCounted: true,
+    });
+    expect(countsOf(cleared.stats, 5, "easy")).toEqual({ played: 2, cleared: 2 });
+  });
+
   it("크기·난이도별로 따로 센다", () => {
     const r = countProgress(emptyStats(), { ...fresh, size: 10, difficulty: "hard", marked: true });
     expect(countsOf(r.stats, 10, "hard").played).toBe(1);

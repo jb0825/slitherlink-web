@@ -6,7 +6,7 @@
 //
 // 저장 시점 (§11.3)
 // - 변 상태 변경: 300ms 디바운스
-// - 상태 전이(클리어·정답 확인·초기화·새 퍼즐)·타이머 정지·설정 변경: 즉시
+// - 상태 전이(클리어·정답 확인·초기화·다시 풀기·새 퍼즐)·타이머 정지·설정 변경: 즉시
 // - 경과 시간: startAutoSave()가 몇 초 간격 + visibilitychange(숨김)·pagehide 때 저장
 
 import {
@@ -15,6 +15,7 @@ import {
   createGame,
   elapsedAt,
   pauseTimer as pauseTimerOf,
+  replayGame,
   resetGame,
   resumeTimer as resumeTimerOf,
   revealSolution,
@@ -197,6 +198,11 @@ export function reset(now = Date.now()): void {
   if (updateGame((g) => resetGame(g, now))) saveCurrentNow(now);
 }
 
+/** 종료된 퍼즐 다시 풀기 (§3.11). 입력 모드(설정)는 그대로 둔다 */
+export function replay(now = Date.now()): void {
+  if (updateGame((g) => replayGame(g, now))) saveCurrentNow(now);
+}
+
 export function pauseTimer(now = Date.now()): void {
   if (updateGame((g) => pauseTimerOf(g, now))) saveCurrentNow(now);
 }
@@ -238,7 +244,7 @@ let initPromise: Promise<InitResult> | null = null;
  * - 다른 스키마 버전의 저장 데이터를 지운다
  * - 마지막 설정(없거나 손상이면 기본값)을 불러온다
  * - 저장된 퍼즐이 있으면 그대로 복원한다. `playing`이면 타이머를 재개하고,
- *   `cleared`/`revealed`면 종료된 상태 그대로 둔다(정답을 본 퍼즐은 다시 풀 수 없다)
+ *   `cleared`/`revealed`면 종료된 상태 그대로 둔다(다시 풀려면 "다시 풀기" 버튼, §3.11)
  * - 저장된 퍼즐이 없거나 손상됐으면 마지막 설정으로 새 퍼즐을 받아 시작한다
  */
 export function initGame(provide: PuzzleProvider): Promise<InitResult> {

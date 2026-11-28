@@ -43,6 +43,17 @@ export function ResetIcon(props: IconProps) {
   );
 }
 
+/** 다시 풀기: 시계 방향 화살표 + 재생 삼각형 (§3.11). 초기화(반시계 화살표)와 구분한다 */
+export function ReplayIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M21 12a9 9 0 1 1-3-6.7" />
+      <path d="M21 4v5h-5" />
+      <path d="M10 9v6l5-3Z" />
+    </Svg>
+  );
+}
+
 export function PauseIcon(props: IconProps) {
   return (
     <Svg {...props}>
