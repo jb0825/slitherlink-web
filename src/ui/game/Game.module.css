@@ -1,0 +1,118 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: var(--size-board);
+}
+
+.kind {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+.timer {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 하단 조작 바 (§10.3): 모바일에서 엄지가 닿는 보드 아래 */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  width: var(--size-board);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--font-md);
+  color: var(--color-text-muted);
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: var(--size-board);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.endTitle {
+  margin: 0;
+  font-size: var(--font-xl);
+  color: var(--color-clue-satisfied);
+}
+
+.endNotice {
+  margin: 0;
+  font-size: var(--font-lg);
+}
+
+.endTitle:focus,
+.endNotice:focus {
+  outline: none;
+}
+
+.endText {
+  margin: 0;
+  font-size: var(--font-md);
+  color: var(--color-text-muted);
+}
+
+.endTime {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.endActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.button {
+  min-height: var(--size-touch);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}

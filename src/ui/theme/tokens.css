@@ -30,6 +30,20 @@
 
   /* 대화상자 최대 폭 */
   --size-dialog: 400px;
+
+  /*
+   * 게임 보드 한 변 (§10.3): 가로·세로 중 짧은 쪽에 맞춘 정사각형.
+   * 세로는 화면 높이에서 보드 위아래 UI(제목·설정·조작 바) 몫을 뺀다. 너무 작아지지 않게 최소값을 둔다.
+   * 100%는 사용하는 요소(보드)의 부모 폭 기준으로 계산된다.
+   */
+  --size-board-reserve: 280px;
+  --size-board-min: 280px;
+  --size-board-max: 720px;
+  --size-board: min(
+    100%,
+    var(--size-board-max),
+    max(var(--size-board-min), calc(100svh - var(--size-board-reserve)))
+  );
 }
 
 /* 라이트 테마 (기본값: data-theme이 아직 없을 때도 적용) */
