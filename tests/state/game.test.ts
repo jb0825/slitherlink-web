@@ -10,6 +10,7 @@ import {
   parseSavedGame,
   parseSettings,
   pauseTimer,
+  replayGame,
   resetGame,
   resumeTimer,
   revealSolution,
@@ -148,6 +149,44 @@ describe("초기화 (§3.6)", () => {
   it("cleared 퍼즐은 초기화 불가", () => {
     const g = solve(createGame(makePuzzle(), T0));
     expect(resetGame(g, T0)).toBe(g);
+  });
+});
+
+describe("다시 풀기 (§3.11)", () => {
+  it("playing에서는 변화 없음", () => {
+    const g = tapEdge(createGame(makePuzzle(), T0), 0, "line", T0);
+    expect(replayGame(g, T0 + 10)).toBe(g);
+  });
+  it("cleared → 빈 보드, 경과 0부터 진행, playing, 통계 플래그 false", () => {
+    const cleared = {
+      ...solve(createGame(makePuzzle(), T0), T0 + 4000),
+      playCounted: true,
+      clearCounted: true,
+    };
+    expect(cleared.status).toBe("cleared");
+    const g = replayGame(cleared, T0 + 9000);
+    expect(g.puzzle).toBe(cleared.puzzle);
+    expect(g.status).toBe("playing");
+    expect(hasMarks(g)).toBe(false);
+    expect(g.timerStartedAt).toBe(T0 + 9000);
+    expect(elapsedAt(g, T0 + 10000)).toBe(1000);
+    expect(g.playCounted).toBe(false);
+    expect(g.clearCounted).toBe(false);
+    // 다시 입력·클리어 가능
+    expect(solve(g, T0 + 11000).status).toBe("cleared");
+  });
+  it("revealed → 정답 선을 지우고 다시 풀 수 있음, 원래 상태는 그대로", () => {
+    const revealed = {
+      ...revealSolution(createGame(makePuzzle(), T0), T0 + 100),
+      playCounted: true,
+    };
+    const g = replayGame(revealed, T0 + 200);
+    expect(g.status).toBe("playing");
+    expect(hasMarks(g)).toBe(false);
+    expect(g.playCounted).toBe(false);
+    expect(revealed.status).toBe("revealed");
+    expect(hasMarks(revealed)).toBe(true);
+    expect(revealSolution(g, T0 + 300).status).toBe("revealed");
   });
 });
 

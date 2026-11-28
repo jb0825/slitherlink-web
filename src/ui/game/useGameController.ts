@@ -8,6 +8,7 @@ import {
   getSnapshot,
   initGame,
   pauseTimer,
+  replay,
   resumeTimer,
   reset,
   reveal,
@@ -44,7 +45,7 @@ export function shouldRunTimer({
  * 게임 화면과 사이드바가 함께 쓰는 게임 제어 (App에서 한 번 만든다).
  * - 저장된 퍼즐 복원·자동 저장 (§11)
  * - 새 게임 요청: 한 번에 하나, 취소 가능 (§5.4), 진행 중이면 확인 (§3.7)
- * - 정답 확인·초기화 확인 (§3.5, §3.6)
+ * - 정답 확인·초기화 확인 (§3.5, §3.6), 종료된 퍼즐 다시 풀기 (§3.11, 확인 없음)
  * - 타이머: 일시정지·탭 숨김·통계·도움말 화면에서 멈춘다
  */
 export function useGameController({ view }: { view: View }) {
@@ -162,6 +163,7 @@ export function useGameController({ view }: { view: View }) {
     confirm,
     askConfirm: setConfirm,
     confirmNow,
+    replay: () => replay(),
     cancelConfirm: () => setConfirm(null),
     choosePuzzle,
     selectSize,

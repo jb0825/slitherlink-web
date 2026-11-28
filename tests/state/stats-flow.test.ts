@@ -117,6 +117,59 @@ describe("통계 집계 흐름 (§12.2)", () => {
     expect(counts()).toEqual({ played: 0, cleared: 0 });
   });
 
+  it("클리어 → 다시 풀기 → 첫 입력 +1 → 클리어 +1, 새로고침 후 중복 집계 없음 (§3.11)", async () => {
+    await store.initGame(provider);
+    const p = store.getSnapshot().game!.puzzle;
+    for (const e of solutionEdges(p)) store.tap(e);
+    expect(counts()).toEqual({ played: 1, cleared: 1 });
+
+    store.setMode("cross");
+    store.replay();
+    const g = store.getSnapshot().game!;
+    expect(g.status).toBe("playing");
+    expect(g.puzzle.id).toBe(p.id);
+    expect(g).toMatchObject({ playCounted: false, clearCounted: false });
+    expect(store.getSnapshot().settings.mode).toBe("cross"); // 입력 모드 유지
+    expect(counts()).toEqual({ played: 1, cleared: 1 }); // 다시 풀기만으로는 세지 않음
+
+    // 즉시 저장되어 새로고침하면 playing으로 복원
+    await reload();
+    expect(store.getSnapshot().game!.status).toBe("playing");
+    expect(store.getSnapshot().game!.puzzle.id).toBe(p.id);
+    expect(counts()).toEqual({ played: 1, cleared: 1 });
+
+    store.setMode("line");
+    store.tap(solutionEdges(p)[0]!);
+    expect(counts()).toEqual({ played: 2, cleared: 1 });
+    for (const e of solutionEdges(p).slice(1)) store.tap(e);
+    expect(store.getSnapshot().game!.status).toBe("cleared");
+    expect(counts()).toEqual({ played: 2, cleared: 2 });
+    await reload();
+    expect(counts()).toEqual({ played: 2, cleared: 2 });
+    expect(savedStats()).toEqual({ bySize: { "5": { easy: { played: 2, cleared: 2 } } } });
+  });
+
+  it("정답 확인 → 다시 풀기 → 클리어도 센다", async () => {
+    store.startPuzzle(makePuzzle());
+    store.tap(0);
+    store.reveal();
+    await reload();
+    expect(store.getSnapshot().game!.status).toBe("revealed");
+    store.replay();
+    const p = store.getSnapshot().game!.puzzle;
+    for (const e of solutionEdges(p)) store.tap(e);
+    expect(store.getSnapshot().game!.status).toBe("cleared");
+    expect(counts()).toEqual({ played: 2, cleared: 1 });
+  });
+
+  it("진행 중에는 다시 풀기가 아무 일도 하지 않음", () => {
+    store.startPuzzle(makePuzzle());
+    store.tap(0);
+    const g = store.getSnapshot().game;
+    store.replay();
+    expect(store.getSnapshot().game).toBe(g);
+  });
+
   it("저장된 통계를 시작할 때 읽어 이어서 센다. 손상된 통계는 버리고 0부터", async () => {
     mem.setItem(
       STORAGE_KEYS.stats,

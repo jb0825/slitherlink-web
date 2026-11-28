@@ -29,6 +29,11 @@ export function Game({ controller: c }: { controller: GameController }) {
   const playing = status === "playing";
   /** 클리어 팝업을 닫은 퍼즐 id. 새 퍼즐이 오면 다시 보인다 */
   const [closedId, setClosedId] = useState<string | null>(null);
+  /** 다시 풀기 (§3.11). 다시 클리어하면 클리어 팝업이 다시 뜨도록 닫은 표시를 지운다 */
+  const replay = () => {
+    setClosedId(null);
+    c.replay();
+  };
   const newGame = () => {
     if (game) c.choosePuzzle(game.puzzle.rows, game.puzzle.difficulty);
   };
@@ -105,6 +110,7 @@ export function Game({ controller: c }: { controller: GameController }) {
             onModeChange={setMode}
             onReveal={() => c.askConfirm({ kind: "reveal" })}
             onReset={() => c.askConfirm({ kind: "reset" })}
+            onReplay={replay}
           />
         </>
       )}

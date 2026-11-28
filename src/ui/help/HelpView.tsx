@@ -14,6 +14,7 @@ import {
   LineIcon,
   MoonIcon,
   PauseIcon,
+  ReplayIcon,
   ResetIcon,
   SidebarIcon,
   SizeIcon,
@@ -118,11 +119,15 @@ export function HelpView() {
             시간을 멈추고 보드를 잠급니다. “계속하기”를 누르면 이어서 풉니다.
           </Item>
           <Item icon={<EyeIcon />} name="정답 확인">
-            한 번 더 확인한 뒤 정답 선을 보여 주고 퍼즐을 끝냅니다. 그 퍼즐은 다시 풀 수 없고
-            클리어로 세지 않습니다.
+            한 번 더 확인한 뒤 정답 선을 보여 주고 퍼즐을 끝냅니다. 그 퍼즐은 클리어로 세지
+            않습니다. 다시 풀려면 “다시 풀기”를 누릅니다.
           </Item>
           <Item icon={<ResetIcon />} name="초기화">
             한 번 더 확인한 뒤 같은 퍼즐의 선·X를 모두 지우고 시간을 0으로 되돌립니다.
+          </Item>
+          <Item icon={<ReplayIcon />} name="다시 풀기">
+            클리어했거나 정답을 본 퍼즐에서 초기화 자리에 나옵니다. 같은 퍼즐을 처음부터 새로
+            풉니다. 새 시도로 보고 플레이·클리어 횟수를 다시 셉니다.
           </Item>
           <Item icon={<ChartIcon />} name="통계">
             크기·난이도별 플레이 횟수와 클리어 횟수를 봅니다.
