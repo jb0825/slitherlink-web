@@ -320,7 +320,8 @@ src/
     stats/         # 통계 탭
     theme/         # 토큰(tokens.css), 테마 적용
   state/
-    store.ts       # 게임 상태 (현재 퍼즐, 변 상태, 모드, 타이머)
+    game.ts        # 게임 상태 전이·직렬화 순수 함수 (탭, 정답 확인, 초기화, 타이머, 저장 형식 검증)
+    store.ts       # 게임 상태 store (현재 퍼즐, 변 상태, 모드, 타이머), 저장 시점, 복원
     storage.ts     # localStorage 래퍼 (§11.1)
 scripts/
   generate-pack.ts

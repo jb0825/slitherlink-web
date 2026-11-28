@@ -22,9 +22,11 @@ import {
   type InputMode,
   type Settings,
   serializeGame,
+  parseSavedGame,
+  parseSettings,
 } from "./game";
-import { STORAGE_KEYS, writeJSON } from "./storage";
-import type { Puzzle } from "@/core/types";
+import { STORAGE_KEYS, purgeOtherVersions, readJSON, writeJSON } from "./storage";
+import type { Difficulty, Puzzle } from "@/core/types";
 
 /** 변 상태 변경 저장 디바운스 (§11.3) */
 export const EDGE_SAVE_DEBOUNCE_MS = 300;
@@ -193,9 +195,53 @@ export function setMode(mode: InputMode): void {
   updateSettings({ mode });
 }
 
+// ---------------------------------------------------------------------------
+// 복원 (§11.4)
+
+/**
+ * 새 퍼즐 공급자. 유일해가 검증된 퍼즐만 돌려줘야 한다(§5.1).
+ * 묶음 → 소진 시 Worker 생성 순서의 실제 공급은 t4-5에서 연결한다.
+ */
+export type PuzzleProvider = (size: number, difficulty: Difficulty) => Promise<Puzzle>;
+
+export type InitResult = "restored" | "new";
+
+let initPromise: Promise<InitResult> | null = null;
+
+/**
+ * 앱 시작 시 한 번 호출한다 (클라이언트 전용). 여러 번 불러도 첫 호출의 결과를 공유한다.
+ * - 다른 스키마 버전의 저장 데이터를 지운다
+ * - 마지막 설정(없거나 손상이면 기본값)을 불러온다
+ * - 저장된 퍼즐이 있으면 그대로 복원한다. `playing`이면 타이머를 재개하고,
+ *   `cleared`/`revealed`면 종료된 상태 그대로 둔다(정답을 본 퍼즐은 다시 풀 수 없다)
+ * - 저장된 퍼즐이 없거나 손상됐으면 마지막 설정으로 새 퍼즐을 받아 시작한다
+ */
+export function initGame(provide: PuzzleProvider): Promise<InitResult> {
+  initPromise ??= (async () => {
+    purgeOtherVersions();
+    const settings = readJSON(STORAGE_KEYS.settings, parseSettings) ?? snapshot.settings;
+    const saved = readJSON(STORAGE_KEYS.current, parseSavedGame);
+    if (saved) {
+      const now = Date.now();
+      setSnapshot({ settings, game: resumeTimerOf(saved, now) });
+      return "restored";
+    }
+    setSnapshot({ ...snapshot, settings });
+    try {
+      startPuzzle(await provide(settings.size, settings.difficulty));
+    } catch (err) {
+      initPromise = null; // 공급 실패 시 다시 시도할 수 있게 한다
+      throw err;
+    }
+    return "new";
+  })();
+  return initPromise;
+}
+
 /** 테스트 전용: store를 초기 상태로 되돌린다 */
 export function resetStoreForTests(): void {
   cancelScheduledSave();
+  initPromise = null;
   snapshot = SERVER_SNAPSHOT;
   listeners.clear();
 }
