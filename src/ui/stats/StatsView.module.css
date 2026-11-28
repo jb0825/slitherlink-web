@@ -1,0 +1,145 @@
+/*
+ * 통계 화면 (§12.1). 간격·글자 크기는 §10 스케일만 쓴다.
+ * 데스크톱은 표, 모바일(767px 이하)은 크기별 카드. 둘 중 하나만 보인다(display: none은 보조 기술에도 숨겨진다).
+ */
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--size-dialog);
+}
+
+/* 전체 요약 */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.tile,
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.tileLabel {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tileValue {
+  margin: 0;
+  font-size: var(--font-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 크기·난이도별 표 */
+.table {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  font-size: var(--font-md);
+  overflow: hidden;
+}
+
+.caption {
+  padding-bottom: var(--space-2);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+
+.table thead th {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* 크기 묶음 사이 구분선 */
+.group th,
+.group tr:first-child td {
+  border-top: 1px solid var(--color-border);
+}
+
+.size {
+  font-weight: 600;
+  vertical-align: top;
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 모바일 카드 */
+.cards {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-md);
+  font-weight: 600;
+}
+
+.cardRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--font-sm);
+}
+
+.cardLabel {
+  color: var(--color-text-muted);
+}
+
+.cardValue {
+  margin: 0;
+}
+
+.numValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .table {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+  }
+}

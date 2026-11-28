@@ -140,22 +140,10 @@
   padding: var(--space-5) var(--space-4);
 }
 
-/* 본문 화면 공통 (통계 등) */
-.view {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
+/* 본문 화면 제목 (통계 등) */
 .viewTitle {
   margin: 0;
   font-size: var(--font-lg);
-}
-
-.viewText {
-  margin: 0;
-  font-size: var(--font-md);
-  color: var(--color-text-muted);
 }
 
 /* 접힘: 아이콘만 */
