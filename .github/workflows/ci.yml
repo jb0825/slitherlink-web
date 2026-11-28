@@ -33,8 +33,8 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
-        run: pnpm test
+      - name: Test (core 커버리지 90% 이상)
+        run: pnpm test:coverage
 
       # 문제 묶음 검증 (AGENTS.md §5.5). t4-3에서 scripts/verify-pack.ts와 연결한다.
       - name: Verify puzzle packs

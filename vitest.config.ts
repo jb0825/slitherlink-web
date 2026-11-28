@@ -12,6 +12,8 @@ export default defineConfig({
       provider: "v8",
       include: ["src/core/**/*.ts"],
       reporter: ["text", "html"],
+      // t1 머지 조건: core/ 커버리지 90% 이상 (TASKS.md)
+      thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 },
     },
   },
 });
