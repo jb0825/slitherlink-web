@@ -1,6 +1,7 @@
 /*
  * 통계 화면 (§12.1). 간격·글자 크기는 §10 스케일만 쓴다.
  * 데스크톱은 표, 모바일(767px 이하)은 크기별 카드. 둘 중 하나만 보인다(display: none은 보조 기술에도 숨겨진다).
+ * 폭: 태블릿까지는 본문을 가득 채우고, 더 넓은 화면에서는 --size-content에서 멈추고 가운데 둔다.
  */
 
 .stats {
@@ -8,7 +9,8 @@
   flex-direction: column;
   gap: var(--space-4);
   width: 100%;
-  max-width: var(--size-dialog);
+  max-width: var(--size-content);
+  margin: 0 auto;
 }
 
 /* 전체 요약 */
