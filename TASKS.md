@@ -61,10 +61,10 @@ t0 셋업
 - [x] `pnpm dev`로 빈 페이지가 뜨고, `pnpm build`로 `out/`에 정적 파일이 생성됨
 
 ### t0-2. 개발 도구
-- [ ] ESLint(`eslint-config-next` 기반, 생성됨) 확인, Prettier 설정
-- [ ] Vitest 설정(`@/*` 경로 별칭 포함), 샘플 테스트 1개 통과
-- [ ] `tsx` 설치 (Node 스크립트 실행용, §7.1.1)
-- [ ] `package.json`에 `lint`, `typecheck`(`tsc --noEmit`), `test`, `build` 스크립트 추가
+- [x] ESLint(`eslint-config-next` 기반, 생성됨) 확인, Prettier 설정
+- [x] Vitest 설정(`@/*` 경로 별칭 포함), 샘플 테스트 1개 통과
+- [x] `tsx` 설치 (Node 스크립트 실행용, §7.1.1)
+- [x] `package.json`에 `lint`, `typecheck`(`tsc --noEmit`), `test`, `build` 스크립트 추가
 
 ### t0-3. 디렉터리 구조 (§7.2)
 - [ ] `src/core`, `src/worker`, `src/ui`, `src/state`, `scripts`, `public/packs`, `tests` 생성 (`src/app`은 Next.js 라우트 전용)
