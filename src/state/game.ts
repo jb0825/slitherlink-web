@@ -141,13 +141,13 @@ export function resumeTimer(state: GameState, now: number): GameState {
   return { ...state, timerStartedAt: now };
 }
 
-/** 선이나 X가 하나라도 있는가 (§3.7 새 문제 확인 여부) */
+/** 선이나 X가 하나라도 있는가 (§3.7 새 게임 확인 여부) */
 export function hasMarks(state: GameState): boolean {
   return state.edges.some((s) => s !== EdgeState.Empty);
 }
 
 /**
- * 새 문제·크기·난이도 변경 전에 확인 대화상자가 필요한가 (§3.7).
+ * 새 게임·크기·난이도 변경 전에 확인 대화상자가 필요한가 (§3.7).
  * 진행 중(`playing`)이고 선이나 X가 하나라도 있을 때만. 종료된 퍼즐·빈 보드는 바로 바꾼다.
  */
 export function shouldConfirmLeave(state: GameState | null): boolean {

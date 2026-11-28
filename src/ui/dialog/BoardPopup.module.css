@@ -1,0 +1,62 @@
+/*
+ * 보드 팝업 (§3.5, §10.4): 보드를 반투명 레이어로 덮고 가운데에 카드를 띄운다.
+ * 모든 팝업이 같은 카드(제목 → 설명 → 버튼 줄, 가운데 정렬)를 쓴다.
+ */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-overlay);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(100%, var(--size-dialog));
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.title,
+.emphasis {
+  margin: 0;
+  font-size: var(--font-lg);
+  line-height: 1.4;
+}
+
+/* 클리어 제목: 이때만 초록으로 강조한다 (§3.4) */
+.emphasis {
+  font-size: var(--font-xl);
+  color: var(--color-clue-cleared);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--font-md);
+  color: var(--color-text-muted);
+}
+
+.description strong {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

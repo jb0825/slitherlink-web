@@ -1,4 +1,4 @@
-// 문제 공급 (AGENTS.md §5.5). store.initGame·새 문제 버튼이 쓰는 PuzzleProvider를 만든다.
+// 문제 공급 (AGENTS.md §5.5). store.initGame·새 게임 버튼이 쓰는 PuzzleProvider를 만든다.
 //
 // 순서: 크기별 설정(config.ts의 source)에 따라
 //   1) 사전 생성 묶음(public/packs/<N>-<difficulty>.json)에서 아직 내지 않은 문제를 무작위로 하나 꺼낸다

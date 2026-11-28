@@ -95,8 +95,8 @@ describe("저장 → 복원 왕복 (§11.4)", () => {
   });
 });
 
-describe("데이터 없음·손상 → 마지막 설정으로 새 문제", () => {
-  it("아무 데이터도 없으면 기본 설정으로 새 문제를 받아 즉시 저장", async () => {
+describe("데이터 없음·손상 → 마지막 설정으로 새 게임", () => {
+  it("아무 데이터도 없으면 기본 설정으로 새 게임를 받아 즉시 저장", async () => {
     const provide = provider();
     await expect(store.initGame(provide)).resolves.toBe("new");
     expect(provide).toHaveBeenCalledWith(5, "easy");
@@ -104,7 +104,7 @@ describe("데이터 없음·손상 → 마지막 설정으로 새 문제", () =>
     expect(JSON.parse(mem.getItem(STORAGE_KEYS.current)!).puzzle.id).toBe("new-5-easy");
   });
 
-  it("퍼즐 손상이면 지우고 저장된 마지막 설정으로 새 문제", async () => {
+  it("퍼즐 손상이면 지우고 저장된 마지막 설정으로 새 게임", async () => {
     mem.setItem(
       STORAGE_KEYS.settings,
       JSON.stringify({ size: 7, difficulty: "hard", mode: "cross" }),
@@ -161,7 +161,7 @@ describe("initGame 호출 규칙", () => {
 });
 
 describe("저장소를 쓸 수 없는 환경 (시크릿 모드 등)", () => {
-  it("예외 없이 새 문제로 시작하고 게임이 동작한다", async () => {
+  it("예외 없이 새 게임로 시작하고 게임이 동작한다", async () => {
     setStorageBackendForTests(new ThrowingStorage());
     await expect(store.initGame(provider())).resolves.toBe("new");
     const p = store.getSnapshot().game!.puzzle;

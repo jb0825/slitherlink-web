@@ -80,7 +80,7 @@ describe("저장 형식 읽기 (§12.3)", () => {
 });
 
 describe("집계 규칙 (§12.2 표)", () => {
-  it("아무것도 그리지 않음(새로고침·새 문제·크기·난이도 변경) → 변화 없음", () => {
+  it("아무것도 그리지 않음(새로고침·새 게임·크기·난이도 변경) → 변화 없음", () => {
     const stats = emptyStats();
     const r = countProgress(stats, fresh);
     expect(r).toEqual({ stats, playCounted: false, clearCounted: false, changed: false });
