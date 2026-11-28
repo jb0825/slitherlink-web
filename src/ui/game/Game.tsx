@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { setMode, tap } from "@/state/store";
+import { canUndo, setMode, tap, undo } from "@/state/store";
 import { Board } from "@/ui/board/Board";
 import buttonStyles from "@/ui/controls/Button.module.css";
 import { GameActions } from "@/ui/controls/GameActions";
@@ -11,6 +11,7 @@ import { PauseIcon, PlayIcon } from "@/ui/icons/Icons";
 import { CONFIRM_COPY } from "./confirmCopy";
 import { DIFFICULTY_LABEL, formatElapsed } from "./format";
 import { selectPopup } from "./popup";
+import { isTypingTarget, isUndoShortcut } from "./shortcuts";
 import { Timer } from "./Timer";
 import type { GameController } from "./useGameController";
 import styles from "./Game.module.css";
@@ -27,6 +28,7 @@ export function Game({ controller: c }: { controller: GameController }) {
   const { game, settings, init, request, loading, paused } = c;
   const status = game?.status;
   const playing = status === "playing";
+  const undoable = canUndo(c.snapshot) && !loading && !paused;
   /** 클리어 팝업을 닫은 퍼즐 id. 새 퍼즐이 오면 다시 보인다 */
   const [closedId, setClosedId] = useState<string | null>(null);
   /** 다시 풀기 (§3.11). 다시 클리어하면 클리어 팝업이 다시 뜨도록 닫은 표시를 지운다 */
@@ -34,6 +36,21 @@ export function Game({ controller: c }: { controller: GameController }) {
     setClosedId(null);
     c.replay();
   };
+  // 되돌리기 단축키 Ctrl/⌘+Z (§3.12). Shift·Alt 조합(다시하기 관례)은 무시한다.
+  // 확인 팝업(모달)이 열려 있거나 입력란에 포커스가 있으면 동작하지 않는다.
+  // 게임 화면이 숨겨져 있으면(통계·도움말) App이 active=false로 넘긴다
+  const shortcutOn = c.active && undoable && c.confirm == null;
+  useEffect(() => {
+    if (!shortcutOn) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (!isUndoShortcut(e) || isTypingTarget(e.target)) return;
+      e.preventDefault();
+      undo();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shortcutOn]);
+
   const newGame = () => {
     if (game) c.choosePuzzle(game.puzzle.rows, game.puzzle.difficulty);
   };
@@ -107,7 +124,9 @@ export function Game({ controller: c }: { controller: GameController }) {
             mode={settings.mode}
             playing={playing}
             disabled={loading || paused}
+            canUndo={undoable}
             onModeChange={setMode}
+            onUndo={() => undo()}
             onReveal={() => c.askConfirm({ kind: "reveal" })}
             onReset={() => c.askConfirm({ kind: "reset" })}
             onReplay={replay}
