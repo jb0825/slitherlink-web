@@ -35,7 +35,7 @@ const CLUE_EXAMPLES = clueColorExamples();
 export function HelpView() {
   return (
     <article className={styles.help} aria-labelledby="help-heading">
-      <h2 id="help-heading" className={appStyles.viewTitle}>
+      <h2 id="help-heading" className={`${appStyles.viewTitle} ${styles.title}`}>
         도움말
       </h2>
 

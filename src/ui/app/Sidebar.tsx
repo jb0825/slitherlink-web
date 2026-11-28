@@ -63,7 +63,13 @@ export function Sidebar({
             onClick={() => onSelectSize(n)}
           />
         ))}
-        <li className={styles.navDivider} aria-hidden="true" />
+      </ul>
+
+      {/* 모바일 상단 바에서만 보이는 크기 ↔ 통계·도움말 구분선 */}
+      <div className={styles.navDivider} aria-hidden="true" />
+
+      {/* 통계·도움말: 좌측 사이드바에서는 아래쪽(테마 위)에 둔다 */}
+      <ul className={`${styles.navList} ${styles.navBottom}`}>
         <NavItem
           label="통계"
           icon={<ChartIcon />}
