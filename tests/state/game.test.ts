@@ -151,7 +151,7 @@ describe("초기화 (§3.6)", () => {
   });
 });
 
-describe("진행 중 새 문제 확인 (§3.7)", () => {
+describe("진행 중 새 게임 확인 (§3.7)", () => {
   it("입력이 없는 playing 퍼즐은 확인 없이 바꾼다", () => {
     expect(shouldConfirmLeave(null)).toBe(false);
     expect(shouldConfirmLeave(createGame(makePuzzle(), T0))).toBe(false);

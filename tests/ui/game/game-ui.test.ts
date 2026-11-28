@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createGrid } from "@/core/grid";
 import { assertMatchesSolution, createGame, puzzleData, tapEdge } from "@/state/game";
 import { describeElapsed, formatElapsed } from "@/ui/game/format";
-import { nextPuzzleKind } from "@/ui/game/nextPuzzle";
+import { selectPopup } from "@/ui/game/popup";
 import { makePuzzle, solutionEdges } from "../../state/fixtures";
 
 describe("경과 시간 표시", () => {
@@ -20,28 +20,6 @@ describe("경과 시간 표시", () => {
   });
 });
 
-describe("다음 문제 (§3.4)", () => {
-  const sizes = [5, 7, 10];
-  it("쉬움 → 같은 크기 어려움", () => {
-    expect(nextPuzzleKind({ size: 7, difficulty: "easy" }, sizes)).toEqual({
-      size: 7,
-      difficulty: "hard",
-    });
-  });
-  it("어려움 → 다음 크기 쉬움", () => {
-    expect(nextPuzzleKind({ size: 5, difficulty: "hard" }, sizes)).toEqual({
-      size: 7,
-      difficulty: "easy",
-    });
-  });
-  it("가장 큰 크기 어려움 → 그대로", () => {
-    expect(nextPuzzleKind({ size: 10, difficulty: "hard" }, sizes)).toEqual({
-      size: 10,
-      difficulty: "hard",
-    });
-  });
-});
-
 describe("개발 빌드 정답 일치 assert (§2.3)", () => {
   it("정답대로 클리어하면 통과하고 cleared", () => {
     const puzzle = makePuzzle();
@@ -56,5 +34,31 @@ describe("개발 빌드 정답 일치 assert (§2.3)", () => {
     const other = new Uint8Array(createGrid(5).edgeCount);
     expect(() => assertMatchesSolution(puzzle, solution, solution)).not.toThrow();
     expect(() => assertMatchesSolution(puzzle, other, solution)).toThrow(/유일해 보장 위반/);
+  });
+});
+
+describe("보드 팝업 선택 (§3.4~§3.8)", () => {
+  const base = { confirm: null, paused: false, status: "playing" as const, clearClosed: false };
+
+  it("진행 중이고 아무 요청도 없으면 팝업 없음", () => {
+    expect(selectPopup(base)).toBeNull();
+  });
+
+  it("확인 요청이 일시정지보다 먼저 (한 번에 하나)", () => {
+    expect(selectPopup({ ...base, paused: true, confirm: { kind: "reset" } })).toEqual({
+      kind: "confirm",
+      request: { kind: "reset" },
+    });
+    expect(selectPopup({ ...base, paused: true })).toEqual({ kind: "paused" });
+  });
+
+  it("정답 확인: 정답 보기 후에는 팝업 없음", () => {
+    expect(selectPopup({ ...base, confirm: { kind: "reveal" } })?.kind).toBe("confirm");
+    expect(selectPopup({ ...base, status: "revealed" })).toBeNull();
+  });
+
+  it("클리어 결과, 닫으면 팝업 없음", () => {
+    expect(selectPopup({ ...base, status: "cleared" })).toEqual({ kind: "cleared" });
+    expect(selectPopup({ ...base, status: "cleared", clearClosed: true })).toBeNull();
   });
 });

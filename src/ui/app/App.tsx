@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ConfirmDialog } from "@/ui/dialog/ConfirmDialog";
-import { CONFIRM_COPY } from "@/ui/game/confirmCopy";
 import { Game } from "@/ui/game/Game";
 import { useGameController } from "@/ui/game/useGameController";
 import { StatsView } from "@/ui/stats/StatsView";
@@ -42,8 +40,6 @@ export function App() {
     return () => cancelAnimationFrame(id);
   }, [initPending]);
 
-  const copy = CONFIRM_COPY[c.confirm?.kind ?? "reveal"];
-
   return (
     <div
       className={styles.app}
@@ -70,16 +66,6 @@ export function App() {
         </div>
         {view === "stats" && <StatsView />}
       </main>
-
-      <ConfirmDialog
-        open={c.confirm != null}
-        title={copy.title}
-        description={copy.description}
-        confirmLabel={copy.confirmLabel}
-        danger={copy.danger}
-        onConfirm={c.confirmNow}
-        onCancel={c.cancelConfirm}
-      />
     </div>
   );
 }

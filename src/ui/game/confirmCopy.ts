@@ -5,7 +5,7 @@ import type { Difficulty } from "@/core/types";
 export type ConfirmRequest =
   | { readonly kind: "reveal" }
   | { readonly kind: "reset" }
-  /** 진행 중인 퍼즐을 그만두고 이 크기·난이도의 새 문제로 (§3.7) */
+  /** 진행 중인 퍼즐을 그만두고 이 크기·난이도의 새 게임으로 (§3.7) */
   | { readonly kind: "leave"; readonly size: number; readonly difficulty: Difficulty };
 
 export interface ConfirmCopy {
@@ -31,7 +31,7 @@ export const CONFIRM_COPY: Record<ConfirmRequest["kind"], ConfirmCopy> = {
   leave: {
     title: "진행 중인 퍼즐을 그만두시겠습니까?",
     description: "지금까지 푼 내용은 사라집니다.",
-    confirmLabel: "새 문제",
+    confirmLabel: "새 게임",
     danger: false,
   },
 };

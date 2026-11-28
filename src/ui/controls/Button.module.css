@@ -40,7 +40,7 @@
   cursor: default;
 }
 
-/* 주 동작 (새 문제, 다음 문제, 대화상자 확인) */
+/* 주 동작 (새 게임, 대화상자 확인) */
 .primary {
   border-color: var(--color-accent);
   background: var(--color-accent);

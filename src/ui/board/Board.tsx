@@ -16,7 +16,7 @@ export interface BoardProps {
   readonly onTapEdge: (edge: number) => void;
   /** 렌더러 교체 지점 (§7.1). 기본 SVG */
   readonly renderer?: BoardRenderer;
-  /** 새 문제를 준비하는 동안 등 `playing`이어도 입력을 잠글 때 true */
+  /** 새 게임를 준비하는 동안 등 `playing`이어도 입력을 잠글 때 true */
   readonly disabled?: boolean;
 }
 
@@ -30,7 +30,7 @@ interface PendingTap {
  * 게임 보드 (§3.1, §3.2). 포인터 이벤트로 마우스·터치·펜을 한 코드로 처리한다.
  * - pointerdown 위치에서 판정한 변을, 이동 거리가 TAP_SLOP_PX 이하로 pointerup 될 때 탭으로 처리
  * - 마우스(hover 가능 기기)는 hover 미리보기
- * - `playing`이 아니거나 disabled면 입력·미리보기 모두 잠근다(§3.4, §3.5, 새 문제 준비 중)
+ * - `playing`이 아니거나 disabled면 입력·미리보기 모두 잠근다(§3.4, §3.5, 새 게임 준비 중)
  */
 export function Board({
   game,

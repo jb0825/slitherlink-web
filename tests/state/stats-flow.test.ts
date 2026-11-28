@@ -39,7 +39,7 @@ afterEach(() => {
 });
 
 describe("통계 집계 흐름 (§12.2)", () => {
-  it("아무것도 그리지 않고 새로고침·새 문제 → 변화 없음", async () => {
+  it("아무것도 그리지 않고 새로고침·새 게임 → 변화 없음", async () => {
     await store.initGame(provider);
     await reload();
     store.startPuzzle(await provider(5, "easy"));
@@ -77,7 +77,7 @@ describe("통계 집계 흐름 (§12.2)", () => {
     expect(counts()).toEqual({ played: 1, cleared: 0 });
   });
 
-  it("미완성 상태로 새 문제 → 새 퍼즐에서 다시 그리면 그 퍼즐을 +1", () => {
+  it("미완성 상태로 새 게임 → 새 퍼즐에서 다시 그리면 그 퍼즐을 +1", () => {
     store.startPuzzle(makePuzzle("a"));
     store.tap(0);
     store.startPuzzle(makePuzzle("b"));

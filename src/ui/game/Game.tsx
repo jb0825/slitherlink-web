@@ -6,9 +6,11 @@ import { Board } from "@/ui/board/Board";
 import buttonStyles from "@/ui/controls/Button.module.css";
 import { GameActions } from "@/ui/controls/GameActions";
 import { PuzzleSettings } from "@/ui/controls/PuzzleSettings";
+import { BoardPopup } from "@/ui/dialog/BoardPopup";
 import { PauseIcon, PlayIcon } from "@/ui/icons/Icons";
-import { EndPanel } from "./EndPanel";
-import { DIFFICULTY_LABEL } from "./format";
+import { CONFIRM_COPY } from "./confirmCopy";
+import { DIFFICULTY_LABEL, formatElapsed } from "./format";
+import { selectPopup } from "./popup";
 import { Timer } from "./Timer";
 import type { GameController } from "./useGameController";
 import styles from "./Game.module.css";
@@ -18,12 +20,18 @@ export const CANCEL_DELAY_MS = 1000;
 
 /**
  * 게임 화면 (클라이언트 전용). 상태와 동작은 App이 만든 GameController가 맡고, 이 컴포넌트는 그리기만 한다.
- * 설정 바 → 정보 줄(크기·난이도·타이머·일시정지) → 보드 → 종료 안내 → 하단 조작 바 순서 (§10.3).
+ * 설정 바 → 정보 줄(크기·난이도·타이머·일시정지) → 보드 → 하단 조작 바 순서 (§10.3).
+ * 확인·클리어·일시정지 팝업은 모두 보드 가운데 한 자리(BoardPopup)에 하나씩만 뜬다.
  */
 export function Game({ controller: c }: { controller: GameController }) {
   const { game, settings, init, request, loading, paused } = c;
   const status = game?.status;
   const playing = status === "playing";
+  /** 클리어 팝업을 닫은 퍼즐 id. 새 퍼즐이 오면 다시 보인다 */
+  const [closedId, setClosedId] = useState<string | null>(null);
+  const newGame = () => {
+    if (game) c.choosePuzzle(game.puzzle.rows, game.puzzle.difficulty);
+  };
 
   return (
     <section className={styles.game} aria-label="게임">
@@ -82,32 +90,13 @@ export function Game({ controller: c }: { controller: GameController }) {
         <>
           <div className={styles.boardWrap}>
             <Board game={game} mode={settings.mode} onTapEdge={tap} disabled={loading || paused} />
-            {paused && (
-              // 일시정지 중에는 보드를 반투명 레이어로 덮고 입력을 막는다
-              <div className={styles.pauseOverlay} role="dialog" aria-label="일시정지됨">
-                <p className={styles.pauseTitle}>일시정지</p>
-                <button
-                  type="button"
-                  className={`${buttonStyles.button} ${buttonStyles.primary}`}
-                  autoFocus
-                  onClick={() => c.setPaused(false)}
-                >
-                  <PlayIcon className={buttonStyles.icon} />
-                  계속하기
-                </button>
-              </div>
-            )}
-          </div>
-
-          {!playing && status && (
-            <EndPanel
-              status={status}
-              elapsedMs={game.elapsedMs}
-              kind={{ size: game.puzzle.rows, difficulty: game.puzzle.difficulty }}
-              busy={loading}
-              onStart={c.choosePuzzle}
+            <GamePopup
+              controller={c}
+              clearClosed={closedId === game.puzzle.id}
+              onCloseClear={() => setClosedId(game.puzzle.id)}
+              onNewGame={newGame}
             />
-          )}
+          </div>
 
           <GameActions
             mode={settings.mode}
@@ -123,7 +112,7 @@ export function Game({ controller: c }: { controller: GameController }) {
   );
 }
 
-/** 새 문제 준비 중 표시. CANCEL_DELAY_MS가 지나도 끝나지 않으면 취소 버튼을 보여준다 */
+/** 새 게임 준비 중 표시. CANCEL_DELAY_MS가 지나도 끝나지 않으면 취소 버튼을 보여준다 */
 function LoadingStatus({ onCancel }: { onCancel: () => void }) {
   const [showCancel, setShowCancel] = useState(false);
   useEffect(() => {
@@ -141,5 +130,78 @@ function LoadingStatus({ onCancel }: { onCancel: () => void }) {
         </button>
       )}
     </span>
+  );
+}
+
+/**
+ * 보드 팝업 한 자리 (§3.4~§3.8). selectPopup이 고른 하나만 그린다.
+ * 정답 확인(§3.5)은 "정답 보기" 뒤에 팝업을 띄우지 않고 정답 선만 보여준다.
+ */
+function GamePopup({
+  controller: c,
+  clearClosed,
+  onCloseClear,
+  onNewGame,
+}: {
+  controller: GameController;
+  clearClosed: boolean;
+  onCloseClear: () => void;
+  onNewGame: () => void;
+}) {
+  const game = c.game;
+  const popup = selectPopup({
+    confirm: c.confirm,
+    paused: c.paused,
+    status: game?.status,
+    clearClosed,
+  });
+  if (!popup || !game) return null;
+
+  if (popup.kind === "confirm") {
+    const copy = CONFIRM_COPY[popup.request.kind];
+    return (
+      <BoardPopup
+        modal
+        contentKey={`confirm-${popup.request.kind}`}
+        title={copy.title}
+        description={copy.description}
+        secondary={{ label: "취소", onClick: c.cancelConfirm }}
+        primary={{
+          label: copy.confirmLabel,
+          tone: copy.danger ? "danger" : "primary",
+          onClick: c.confirmNow,
+        }}
+        onDismiss={c.cancelConfirm}
+      />
+    );
+  }
+
+  if (popup.kind === "paused") {
+    const resume = () => c.setPaused(false);
+    return (
+      <BoardPopup
+        contentKey="paused"
+        title="일시정지"
+        primary={{ label: "계속하기", onClick: resume }}
+        onDismiss={resume}
+      />
+    );
+  }
+
+  return (
+    <BoardPopup
+      contentKey={`cleared-${game.puzzle.id}`}
+      title="클리어!"
+      emphasis
+      description={
+        <>
+          소요 시간 <strong>{formatElapsed(game.elapsedMs)}</strong>
+        </>
+      }
+      secondary={{ label: "닫기", onClick: onCloseClear }}
+      primary={{ label: "새 게임", onClick: onNewGame, disabled: c.loading }}
+      onDismiss={onCloseClear}
+      busy={c.loading}
+    />
   );
 }

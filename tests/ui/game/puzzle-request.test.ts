@@ -31,7 +31,7 @@ function setup() {
   return { r, calls, states, onPuzzle };
 }
 
-describe("새 문제 요청 (§5.4, t8-2)", () => {
+describe("새 게임 요청 (§5.4, t8-2)", () => {
   it("요청 → loading → 도착하면 onPuzzle 후 idle", async () => {
     const { r, calls, onPuzzle } = setup();
     const done = r.request(7, "hard");
@@ -119,11 +119,11 @@ describe("확인 대화상자 문구 (§3.5, §3.6, §3.7)", () => {
       danger: true,
     });
   });
-  it("진행 중 새 문제", () => {
+  it("진행 중 새 게임", () => {
     expect(CONFIRM_COPY.leave).toMatchObject({
       title: "진행 중인 퍼즐을 그만두시겠습니까?",
       description: "지금까지 푼 내용은 사라집니다.",
-      confirmLabel: "새 문제",
+      confirmLabel: "새 게임",
     });
   });
 });

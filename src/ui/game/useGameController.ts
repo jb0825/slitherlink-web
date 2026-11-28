@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { DEFAULT_DIFFICULTY } from "@/core/config";
 import type { Difficulty, Puzzle } from "@/core/types";
-import { shouldConfirmLeave } from "@/state/game";
+import { DEFAULT_SETTINGS, shouldConfirmLeave } from "@/state/game";
 import {
   getSnapshot,
   initGame,
@@ -41,7 +42,7 @@ export function shouldRunTimer({
 /**
  * 게임 화면과 사이드바가 함께 쓰는 게임 제어 (App에서 한 번 만든다).
  * - 저장된 퍼즐 복원·자동 저장 (§11)
- * - 새 문제 요청: 한 번에 하나, 취소 가능 (§5.4), 진행 중이면 확인 (§3.7)
+ * - 새 게임 요청: 한 번에 하나, 취소 가능 (§5.4), 진행 중이면 확인 (§3.7)
  * - 정답 확인·초기화 확인 (§3.5, §3.6)
  * - 타이머: 일시정지·탭 숨김·통계 화면에서 멈춘다
  */
@@ -100,7 +101,11 @@ export function useGameController({ active }: { active: boolean }) {
         provide: (size, difficulty, options) =>
           getPuzzleSupply().provide(size, difficulty, options),
         onPuzzle: (puzzle: Puzzle, size, difficulty) => {
-          updateSettings({ size, difficulty });
+          // 게임판 크기가 바뀌면 입력 모드도 기본값(선 그리기)으로 되돌린다
+          const sizeChanged = getSnapshot().game?.puzzle.rows !== size;
+          updateSettings(
+            sizeChanged ? { size, difficulty, mode: DEFAULT_SETTINGS.mode } : { size, difficulty },
+          );
           startPuzzle(puzzle);
         },
         onChange: setRequest,
@@ -109,7 +114,7 @@ export function useGameController({ active }: { active: boolean }) {
   );
   useEffect(() => () => requester.cancel(), [requester]);
 
-  /** 새 문제를 고를 때. 진행 중인 퍼즐에 입력이 있으면 먼저 확인한다 (§3.7) */
+  /** 새 게임을 고를 때. 진행 중인 퍼즐에 입력이 있으면 먼저 확인한다 (§3.7) */
   const choosePuzzle = useCallback(
     (size: number, difficulty: Difficulty) => {
       if (shouldConfirmLeave(getSnapshot().game)) setConfirm({ kind: "leave", size, difficulty });
@@ -137,10 +142,13 @@ export function useGameController({ active }: { active: boolean }) {
           ? { size: game.puzzle.rows, difficulty: game.puzzle.difficulty }
           : { size: settings.size, difficulty: settings.difficulty };
 
-  /** 사이드바의 크기 메뉴. 지금 보이는 크기면 그대로 두고, 아니면 같은 난이도로 새 문제 */
+  /**
+   * 사이드바의 크기 메뉴. 지금 보이는 크기면 그대로 두고, 아니면 기본 난이도(쉬움)로 새 게임.
+   * 크기를 바꾸면 난이도·입력 모드 토글은 항상 기본값으로 돌아간다(모드는 onPuzzle에서).
+   */
   const selectSize = (size: number) => {
     if (size === shown.size && (game || request.kind === "loading")) return;
-    choosePuzzle(size, shown.difficulty);
+    choosePuzzle(size, DEFAULT_DIFFICULTY);
   };
 
   return {

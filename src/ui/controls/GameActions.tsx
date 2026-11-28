@@ -23,7 +23,7 @@ export function GameActions({
   mode: InputMode;
   /** 퍼즐 상태가 `playing`인가 */
   playing: boolean;
-  /** 새 문제 준비 중·일시정지 등 잠시 잠글 때 */
+  /** 새 게임 준비 중·일시정지 등 잠시 잠글 때 */
   disabled?: boolean;
   onModeChange: (mode: InputMode) => void;
   onReveal: () => void;

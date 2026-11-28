@@ -35,7 +35,7 @@ export const SvgBoard = memo(function SvgBoard({
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
-      <Clues grid={grid} clues={clues} statuses={clueStatuses} />
+      <Clues grid={grid} clues={clues} statuses={clueStatuses} cleared={status === "cleared"} />
       {hoverEdge !== NONE && edges[hoverEdge] === EdgeState.Empty && (
         <EdgeMark grid={grid} edge={hoverEdge} kind={hoverKind} className={styles.hover} />
       )}
@@ -118,14 +118,19 @@ const STATUS_CLASS = {
   error: `${styles.clue} ${styles.error}`,
 } as const;
 
+/** 클리어한 퍼즐은 모든 숫자를 클리어 색(초록)으로 표시한다 */
+const CLEARED_CLASS = `${styles.clue} ${styles.cleared}`;
+
 function Clues({
   grid,
   clues,
   statuses,
+  cleared,
 }: {
   grid: Grid;
   clues: BoardRenderProps["clues"];
   statuses: BoardRenderProps["clueStatuses"];
+  cleared: boolean;
 }) {
   const out = [];
   for (let cell = 0; cell < grid.cellCount; cell++) {
@@ -135,9 +140,9 @@ function Clues({
     const r = Math.floor(cell / grid.cols);
     const c = cell % grid.cols;
     out.push(
-      <g key={cell} data-clue-status={status}>
+      <g key={cell} data-clue-status={cleared ? "cleared" : status}>
         <text
-          className={STATUS_CLASS[status]}
+          className={cleared ? CLEARED_CLASS : STATUS_CLASS[status]}
           x={c + 0.5}
           y={r + 0.5}
           fontSize={CLUE_FONT_SIZE}
