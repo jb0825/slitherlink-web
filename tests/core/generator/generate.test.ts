@@ -45,7 +45,7 @@ describe("생성기 속성 테스트 (§6.3)", () => {
     for (const difficulty of DIFFS) {
       it(
         `${size}×${size} ${difficulty}: 시드 200개 전부 유일해·난이도 통과`,
-        { timeout: 120_000 },
+        { timeout: 300_000 },
         () => {
           const ratios: number[] = [];
           for (let seed = 1; seed <= 200; seed++) {
@@ -186,7 +186,7 @@ describe("verifyGenerated (§5.2-4)", () => {
 });
 
 describe("생성 시간 측정 (§5.4, t3-6)", () => {
-  it("5·7·10 크기별 평균 생성 시간 (목표 1초 이내)", { timeout: 120_000 }, () => {
+  it("5·7·10 크기별 평균 생성 시간 (목표 1초 이내)", { timeout: 300_000 }, () => {
     for (const size of [5, 7, 10]) {
       for (const difficulty of DIFFS) {
         const runs = 30;

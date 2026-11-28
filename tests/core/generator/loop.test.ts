@@ -66,7 +66,7 @@ function noHoles(grid: Grid, inside: Uint8Array): boolean {
 }
 
 describe("루프 생성 (§5.2-1)", () => {
-  it.each([5, 7, 10, 15, 30])(
+  it.each([5, 7, 10, 15, 30].map((n) => [n, n]))(
     "%i×%i: 안쪽 연결·구멍 없음·대각선 접촉 없음·단일 루프·면적 40~60%",
     (n) => {
       const grid = createGrid(n);

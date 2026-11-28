@@ -93,7 +93,7 @@ describe("해 개수 세기 (§6.1)", () => {
       const { grid, clues } = problemOf(name);
       expect(bruteCountClues(grid, clues), name).toBe(1);
     }
-  }, 30_000);
+  }, 180_000); // 2^25 완전 탐색: CI 2코어 러너에서 다른 무거운 테스트와 병렬로 돌면 40초 이상 걸린다
 
   it("다중해 샘플 → 2 이상: 최소 힌트 퍼즐에서 힌트 하나를 지우면 서로 다른 두 해가 나온다", () => {
     for (const name of ["u5", "u10"]) {
@@ -113,7 +113,7 @@ describe("해 개수 세기 (§6.1)", () => {
     const removed = clues.slice();
     removed[clues.findIndex((k) => k !== null)] = null;
     expect(bruteCountClues(grid, removed)).toBeGreaterThanOrEqual(2);
-  }, 30_000); // 5×5 완전 탐색: CI(커버리지 수집)에서 수 초 걸린다
+  }, 180_000); // 5×5 완전 탐색: CI(커버리지 수집, 병렬 실행)에서 수십 초 걸릴 수 있다
 
   it("모순 샘플 → 0", () => {
     const g5 = createGrid(5);
@@ -136,7 +136,7 @@ describe("해 개수 세기 (§6.1)", () => {
     broken[i] = 0;
     expect(bruteCountClues(grid, broken)).toBe(0);
     expect(countSolutions({ grid, clues: broken })).toBe(0);
-  }, 30_000); // 5×5 완전 탐색
+  }, 180_000); // 5×5 완전 탐색
 
   it("10×10 샘플 해 개수 세기 시간 측정 (t2-6)", () => {
     const rows: string[] = [];
