@@ -196,3 +196,34 @@ export function CheckIcon(props: IconProps) {
     </Svg>
   );
 }
+
+/** 확대: 돋보기 + (§8) */
+export function ZoomInIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+      <path d="M11 8v6M8 11h6" />
+    </Svg>
+  );
+}
+
+/** 축소: 돋보기 − (§8) */
+export function ZoomOutIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+      <path d="M8 11h6" />
+    </Svg>
+  );
+}
+
+/** 맞춤: 네 모서리 괄호 — 보드 전체 보기 (§8) */
+export function FitIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+    </Svg>
+  );
+}

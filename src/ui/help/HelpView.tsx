@@ -10,6 +10,7 @@ import {
   CheckIcon,
   CrossIcon,
   EyeIcon,
+  FitIcon,
   HelpIcon,
   LineIcon,
   MoonIcon,
@@ -21,6 +22,8 @@ import {
   SizeIcon,
   SunIcon,
   SystemIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from "@/ui/icons/Icons";
 import { clueColorExamples, ruleExamples, type ExampleBoard } from "./examples";
 import styles from "./HelpView.module.css";
@@ -133,6 +136,14 @@ export function HelpView() {
           <Item icon={<ReplayIcon />} name="다시 풀기">
             클리어했거나 정답을 본 퍼즐에서 초기화 자리에 나옵니다. 같은 퍼즐을 처음부터 새로
             풉니다. 새 시도로 보고 플레이·클리어 횟수를 다시 셉니다.
+          </Item>
+          <Item
+            icons={[<ZoomOutIcon key="o" />, <ZoomInIcon key="i" />, <FitIcon key="f" />]}
+            name="축소·확대·맞춤"
+          >
+            칸이 작아 누르기 어려운 화면(작은 화면의 10×10 등)에서만 보드 아래에 나옵니다. 두
+            손가락으로 벌리거나 마우스 휠로도 확대하고, 확대한 보드는 끌어서 옮깁니다. 맞춤은 보드
+            전체를 다시 보여 줍니다.
           </Item>
           <Item icon={<ChartIcon />} name="통계">
             크기·난이도별 플레이 횟수와 클리어 횟수를 봅니다.

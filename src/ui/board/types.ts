@@ -5,6 +5,7 @@
 import type { ComponentType } from "react";
 import type { Grid } from "@/core/grid";
 import type { Clue, ClueStatus, EdgeStates, PuzzleStatus } from "@/core/types";
+import type { Viewport } from "./viewport";
 
 export interface BoardRenderProps {
   readonly grid: Grid;
@@ -17,6 +18,8 @@ export interface BoardRenderProps {
   readonly hoverEdge: number;
   /** hover 미리보기로 보여줄 표시 종류 */
   readonly hoverKind: "line" | "cross";
+  /** 확대·이동 뷰포트 (§8). 없으면 맞춤(보드 전체) */
+  readonly view?: Viewport;
 }
 
 export type BoardRenderer = ComponentType<BoardRenderProps>;

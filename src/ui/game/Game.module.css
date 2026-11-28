@@ -10,9 +10,18 @@
   gap: var(--space-4);
 }
 
+/*
+ * 확대 기능이 켜지면(§8) 보기 줄 한 줄만큼 보드를 줄여, 높이가 모자란 화면에서도 하단 조작 바가 밀려나지 않게 한다.
+ * 폭이 기준인 모바일에서는 값이 같다.
+ */
+.game[data-zoomable="true"] {
+  --size-board: var(--size-board-zoomable);
+}
+
 /* 보드와 같은 폭의 한 줄: 왼쪽 묶음 ↔ 오른쪽 묶음, 좁으면 줄바꿈 */
 .bar,
 .info,
+.zoom,
 .controls {
   display: flex;
   flex-wrap: wrap;

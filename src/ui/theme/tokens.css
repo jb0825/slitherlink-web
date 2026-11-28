@@ -64,6 +64,15 @@
     var(--size-board-max),
     max(var(--size-board-min), calc(100svh - var(--size-board-reserve)))
   );
+  /* 확대 기능이 켜졌을 때(§8): 보드 아래 보기 줄(터치 높이 + 줄 사이 간격)만큼 더 뺀다 */
+  --size-board-zoomable: min(
+    100%,
+    var(--size-board-max),
+    max(
+      var(--size-board-min),
+      calc(100svh - var(--size-board-reserve) - var(--size-touch) - var(--space-4))
+    )
+  );
 }
 
 /* 라이트 테마 (기본값: data-theme이 아직 없을 때도 적용) */
