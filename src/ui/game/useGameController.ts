@@ -49,7 +49,8 @@ export function shouldRunTimer({
  * - 타이머: 일시정지·탭 숨김·통계·도움말 화면에서 멈춘다
  */
 export function useGameController({ view }: { view: View }) {
-  const { game, settings } = useGameStore();
+  const snapshot = useGameStore();
+  const { game, settings } = snapshot;
   const [init, setInit] = useState<InitState>({ kind: "pending" });
   const [request, setRequest] = useState<RequestState>(IDLE);
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
@@ -154,6 +155,10 @@ export function useGameController({ view }: { view: View }) {
   };
 
   return {
+    /** store 스냅샷 (되돌리기 이력 포함, §3.12) */
+    snapshot,
+    /** 게임 화면을 보고 있는가 (통계·도움말이 아님). 키보드 단축키를 이때만 받는다 */
+    active: view === "game",
     game,
     settings,
     init,

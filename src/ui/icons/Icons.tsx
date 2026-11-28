@@ -54,6 +54,16 @@ export function ReplayIcon(props: IconProps) {
   );
 }
 
+/** 되돌리기: 왼쪽으로 굽은 화살표 (§3.12). 초기화(원형 화살표)와 구분한다 */
+export function UndoIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+    </Svg>
+  );
+}
+
 export function PauseIcon(props: IconProps) {
   return (
     <Svg {...props}>

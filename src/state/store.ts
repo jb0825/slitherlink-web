@@ -7,6 +7,7 @@
 // 저장 시점 (§11.3)
 // - 변 상태 변경: 300ms 디바운스
 // - 상태 전이(클리어·정답 확인·초기화·다시 풀기·새 퍼즐)·타이머 정지·설정 변경: 즉시
+// - 되돌리기(§3.12): 변 상태 변경과 같다(디바운스, 클리어·통계 변화가 있으면 즉시)
 // - 경과 시간: startAutoSave()가 몇 초 간격 + visibilitychange(숨김)·pagehide 때 저장
 
 import {
@@ -20,6 +21,7 @@ import {
   resumeTimer as resumeTimerOf,
   revealSolution,
   tapEdge,
+  undoStep,
   type GameState,
   type InputMode,
   type Settings,
@@ -27,9 +29,10 @@ import {
   parseSavedGame,
   parseSettings,
 } from "./game";
+import { EMPTY_HISTORY, diffEdges, push, undo as popHistory, type History } from "./history";
 import { STORAGE_KEYS, purgeOtherVersions, readJSON, writeJSON } from "./storage";
 import { emptyStats, parseStats, type Stats } from "@/core/stats";
-import type { Difficulty, Puzzle } from "@/core/types";
+import type { Difficulty, EdgeState, Puzzle } from "@/core/types";
 
 /** 변 상태 변경 저장 디바운스 (§11.3) */
 export const EDGE_SAVE_DEBOUNCE_MS = 300;
@@ -42,12 +45,15 @@ export interface StoreSnapshot {
   readonly settings: Settings;
   /** 플레이·클리어 횟수 (§12) */
   readonly stats: Stats;
+  /** 되돌리기 이력 (§3.12). 메모리에만 두고 새 퍼즐·다시 풀기·복원 때 비운다 */
+  readonly history: History;
 }
 
 const SERVER_SNAPSHOT: StoreSnapshot = {
   game: null,
   settings: DEFAULT_SETTINGS,
   stats: emptyStats(),
+  history: EMPTY_HISTORY,
 };
 
 let snapshot: StoreSnapshot = SERVER_SNAPSHOT;
@@ -163,7 +169,7 @@ export function getElapsedMs(now = Date.now()): number {
 
 /** 새 퍼즐로 교체하고 바로 시작한다 */
 export function startPuzzle(puzzle: Puzzle, now = Date.now()): void {
-  setSnapshot({ ...snapshot, game: createGame(puzzle, now) });
+  setSnapshot({ ...snapshot, game: createGame(puzzle, now), history: EMPTY_HISTORY });
   saveCurrentNow(now);
 }
 
@@ -176,8 +182,36 @@ export function tap(edge: number, now = Date.now()): void {
   if (!game) return;
   const tapped = tapEdge(game, edge, snapshot.settings.mode, now);
   if (tapped === game) return;
-  const counted = applyStats(tapped, snapshot.stats);
-  setSnapshot({ ...snapshot, game: counted.game, stats: counted.stats });
+  commitEdit(tapped, push(snapshot.history, [{ edge, from: game.edges[edge] as EdgeState }]), now);
+}
+
+/** 되돌리기 (§3.12). `playing`이고 이력이 있을 때만. 경과 시간은 그대로 둔다 */
+export function undo(now = Date.now()): void {
+  const game = snapshot.game;
+  const popped = popHistory(snapshot.history);
+  if (!game || !popped) return;
+  const undone = undoStep(game, popped.step, now);
+  if (undone === game) return;
+  commitEdit(undone, popped.history, now);
+}
+
+/** 되돌릴 수 있는가: 진행 중이고 이력이 남아 있음 */
+export function canUndo(snap: StoreSnapshot): boolean {
+  return snap.game?.status === "playing" && snap.history != null;
+}
+
+/**
+ * 플레이어 입력(탭·되돌리기)으로 바뀐 보드를 반영한다. 통계(§12.2)도 함께: 첫 입력이면 플레이 +1, 클리어면 클리어 +1.
+ * 종료되면 이력은 더 쓸 수 없으므로 비운다.
+ */
+function commitEdit(edited: GameState, history: History, now: number): void {
+  const counted = applyStats(edited, snapshot.stats);
+  setSnapshot({
+    ...snapshot,
+    game: counted.game,
+    stats: counted.stats,
+    history: counted.game.status === "playing" ? history : EMPTY_HISTORY,
+  });
   // 통계가 바뀌었으면 플래그를 담은 현재 퍼즐과 통계를 같은 시점에 즉시 저장한다(중복 집계 방지).
   // 클리어도 즉시, 그 밖의 입력은 디바운스 저장
   if (counted.changed || counted.game.status !== "playing") {
@@ -190,17 +224,32 @@ export function tap(edge: number, now = Date.now()): void {
 
 /** 정답 확인 (§3.5) */
 export function reveal(now = Date.now()): void {
-  if (updateGame((g) => revealSolution(g, now))) saveCurrentNow(now);
+  if (updateGame((g) => revealSolution(g, now))) {
+    setSnapshot({ ...snapshot, history: EMPTY_HISTORY });
+    saveCurrentNow(now);
+  }
 }
 
-/** 현재 퍼즐 초기화 (§3.6) */
+/** 현재 퍼즐 초기화 (§3.6). 초기화 직전의 선·X를 되돌리기 한 단계로 기록한다 (§3.12) */
 export function reset(now = Date.now()): void {
-  if (updateGame((g) => resetGame(g, now))) saveCurrentNow(now);
+  const game = snapshot.game;
+  if (!game) return;
+  const next = resetGame(game, now);
+  if (next === game) return;
+  setSnapshot({
+    ...snapshot,
+    game: next,
+    history: push(snapshot.history, diffEdges(game.edges, next.edges)),
+  });
+  saveCurrentNow(now);
 }
 
 /** 종료된 퍼즐 다시 풀기 (§3.11). 입력 모드(설정)는 그대로 둔다 */
 export function replay(now = Date.now()): void {
-  if (updateGame((g) => replayGame(g, now))) saveCurrentNow(now);
+  if (updateGame((g) => replayGame(g, now))) {
+    setSnapshot({ ...snapshot, history: EMPTY_HISTORY });
+    saveCurrentNow(now);
+  }
 }
 
 export function pauseTimer(now = Date.now()): void {
@@ -255,7 +304,7 @@ export function initGame(provide: PuzzleProvider): Promise<InitResult> {
     const saved = readJSON(STORAGE_KEYS.current, parseSavedGame);
     if (saved) {
       const now = Date.now();
-      setSnapshot({ settings, stats, game: resumeTimerOf(saved, now) });
+      setSnapshot({ settings, stats, game: resumeTimerOf(saved, now), history: EMPTY_HISTORY });
       return "restored";
     }
     setSnapshot({ ...snapshot, settings, stats });

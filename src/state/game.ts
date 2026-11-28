@@ -29,6 +29,7 @@ import {
   type Puzzle,
   type PuzzleStatus,
 } from "@/core/types";
+import type { HistoryStep } from "./history";
 
 // ---------------------------------------------------------------------------
 // 설정 (§11.2 settings)
@@ -195,8 +196,25 @@ export function tapEdge(state: GameState, edge: number, mode: InputMode, now: nu
 
   const edges = state.edges.slice();
   edges[edge] = nextEdgeState(edges[edge] as EdgeState, mode);
-  const next: GameState = { ...state, edges };
+  return withEdges(state, edges, now);
+}
 
+/**
+ * 되돌리기 (§3.12): 이력 한 단계의 변들을 이전 상태로 돌린다. `playing`일 때만.
+ * 경과 시간은 그대로 두고(초기화를 되돌려도), 되돌린 뒤에도 클리어 판정을 한다.
+ */
+export function undoStep(state: GameState, step: HistoryStep, now: number): GameState {
+  if (state.status !== "playing" || step.length === 0) return state;
+  const edges = state.edges.slice();
+  for (const { edge, from } of step) {
+    if (edge >= 0 && edge < edges.length) edges[edge] = from;
+  }
+  return withEdges(state, edges, now);
+}
+
+/** 변 상태를 바꾸고 클리어 조건(§2.3)을 만족하면 `cleared`, 타이머 정지(§3.4) */
+function withEdges(state: GameState, edges: EdgeStates, now: number): GameState {
+  const next: GameState = { ...state, edges };
   const { grid, clues, solution } = puzzleData(state.puzzle);
   if (!isSolved(grid, clues, edges)) return next;
   // 유일해가 보장되므로 규칙 판정 결과는 저장된 정답과 같아야 한다 (§2.3).

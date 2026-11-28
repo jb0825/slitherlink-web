@@ -16,6 +16,7 @@ import {
   PauseIcon,
   ReplayIcon,
   ResetIcon,
+  UndoIcon,
   SidebarIcon,
   SizeIcon,
   SunIcon,
@@ -117,6 +118,10 @@ export function HelpView() {
           </Item>
           <Item icon={<PauseIcon />} name="일시정지">
             시간을 멈추고 보드를 잠급니다. “계속하기”를 누르면 이어서 풉니다.
+          </Item>
+          <Item icon={<UndoIcon />} name="되돌리기">
+            마지막으로 그리거나 지운 선·X를 하나씩 취소합니다. 초기화도 되돌릴 수 있습니다(시간은
+            그대로). 키보드에서는 Ctrl+Z(⌘+Z)입니다.
           </Item>
           <Item icon={<EyeIcon />} name="정답 확인">
             한 번 더 확인한 뒤 정답 선을 보여 주고 퍼즐을 끝냅니다. 그 퍼즐은 클리어로 세지
