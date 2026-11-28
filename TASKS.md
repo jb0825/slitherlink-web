@@ -360,7 +360,7 @@ t0 셋업
 
 ---
 
-## t8. 게임 기능 `🟨 진행 중`
+## t8. 게임 기능 `✅ 완료`
 
 브랜치: `feat/t8-game-features` · 선행: t7
 
@@ -397,14 +397,14 @@ t0 셋업
 
 ---
 
-## t9. 통계 `⬜ 대기`
+## t9. 통계 `🟨 진행 중`
 
 브랜치: `feat/t9-stats` · 선행: t8
 
 ### t9-1. 통계 로직 (§12.2, §12.3)
-- [ ] `core/stats.ts` — 플레이 +1, 클리어 +1 순수 함수
-- [ ] `slitherlink:v1:stats` 저장 형식, 없는 항목은 0
-- [ ] §12.2 표의 모든 상황을 단위 테스트로 작성
+- [x] `core/stats.ts` — 플레이 +1, 클리어 +1 순수 함수 (`recordPlay`·`recordClear`, 집계 규칙은 `countProgress`)
+- [x] `slitherlink:v1:stats` 저장 형식, 없는 항목은 0 (`parseStats`: 최상위 손상은 버림, 항목 단위 오류는 0)
+- [x] §12.2 표의 모든 상황을 단위 테스트로 작성 (`tests/core/stats.test.ts`)
 
 ### t9-2. 이벤트 연결 (§12.2)
 - [ ] 퍼즐에서 첫 입력 시 플레이 +1, `playCounted = true`
