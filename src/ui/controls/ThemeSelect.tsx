@@ -2,7 +2,7 @@
 
 import { THEME_PREFERENCES, type ThemePreference } from "@/ui/theme/theme";
 import { useThemePreference } from "@/ui/theme/useTheme";
-import styles from "./ThemeSelect.module.css";
+import styles from "./Segmented.module.css";
 
 const LABELS: Record<ThemePreference, string> = {
   light: "라이트",

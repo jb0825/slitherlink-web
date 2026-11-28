@@ -163,9 +163,25 @@ export function tapEdge(state: GameState, edge: number, mode: InputMode, now: nu
   edges[edge] = nextEdgeState(edges[edge] as EdgeState, mode);
   const next: GameState = { ...state, edges };
 
-  const { grid, clues } = puzzleData(state.puzzle);
+  const { grid, clues, solution } = puzzleData(state.puzzle);
   if (!isSolved(grid, clues, edges)) return next;
+  // 유일해가 보장되므로 규칙 판정 결과는 저장된 정답과 같아야 한다 (§2.3).
+  // 개발 빌드에서만 확인하며, 프로덕션 번들에서는 이 분기가 제거된다.
+  if (process.env.NODE_ENV !== "production") assertMatchesSolution(state.puzzle, edges, solution);
   return { ...pauseTimer(next, now), status: "cleared" };
+}
+
+/** 개발용 assert: 클리어된 보드의 선 배치 == 저장된 정답 (§2.3). 어긋나면 유일해 보장이 깨진 것 */
+export function assertMatchesSolution(
+  puzzle: Puzzle,
+  edges: EdgeStates,
+  solution: EdgeStates,
+): void {
+  if (!sameLines(edges, solution)) {
+    throw new Error(
+      `[slitherlink] 클리어한 보드가 저장된 정답과 다릅니다: ${puzzle.id} (유일해 보장 위반)`,
+    );
+  }
 }
 
 /**
