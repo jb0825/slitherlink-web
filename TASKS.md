@@ -214,15 +214,15 @@ t0 셋업
 
 ---
 
-## t4. Worker·문제 묶음 `⬜ 대기`
+## t4. Worker·문제 묶음 `🟨 진행 중`
 
 브랜치: `feat/t4-worker-packs` · 선행: t3
 
 ### t4-1. 생성 Worker (§5.4)
-- [ ] `generator.worker.ts`에서 생성 실행
-- [ ] 요청/응답/취소 메시지 정의
-- [ ] 메인 스레드용 래퍼(Promise 기반, 취소 지원) — 클라이언트에서만 Worker 생성 (§7.1.1)
-- [ ] `pnpm build`(정적 export)에서 Worker 번들이 `out/`에 포함되고 동작함
+- [x] `generator.worker.ts`에서 생성 실행
+- [x] 요청/응답/취소 메시지 정의 — 생성 중 Worker는 메시지를 받을 수 없어 취소는 `terminate()`로 구현 (AGENTS.md §5.4)
+- [x] 메인 스레드용 래퍼(Promise 기반, 취소 지원) — 클라이언트에서만 Worker 생성 (§7.1.1)
+- [x] `pnpm build`(정적 export)에서 Worker 번들이 `out/`에 포함되고 동작함 (임시 확인 컴포넌트로 `out/`을 정적 서버에 띄워 생성·취소 확인, UI 연결은 t7)
 
 ### t4-2. 묶음 생성 스크립트 (§5.5)
 - [ ] `scripts/generate-pack.ts` — 크기·난이도·개수·시작 시드 인자 (`tsx`로 실행, `pnpm gen:pack` 스크립트)
