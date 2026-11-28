@@ -95,14 +95,14 @@ t0 셋업
 
 ---
 
-## t1. core 기초 `⬜ 대기`
+## t1. core 기초 `🟨 진행 중`
 
 브랜치: `feat/t1-core-grid-rules` · 선행: t0
 
 ### t1-1. 타입 (§4)
-- [ ] `EdgeState` (Empty / Line / Cross)
-- [ ] `Puzzle` 타입 (id, rows, cols, difficulty, clues, solution, seed, generatorVersion)
-- [ ] 퍼즐 상태 타입 `playing | cleared | revealed`
+- [x] `EdgeState` (Empty / Line / Cross)
+- [x] `Puzzle` 타입 (id, rows, cols, difficulty, clues, solution, seed, generatorVersion)
+- [x] 퍼즐 상태 타입 `playing | cleared | revealed`
 
 ### t1-2. 격자 인덱스 (§4.1)
 - [ ] 가로·세로 변을 1차원 인덱스로 변환하는 함수
