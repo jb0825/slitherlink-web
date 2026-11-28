@@ -1,11 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import type { Difficulty } from "@/core/types";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Difficulty, Puzzle } from "@/core/types";
+import { shouldConfirmLeave } from "@/state/game";
 import {
+  getSnapshot,
   initGame,
   pauseTimer,
   resumeTimer,
+  reset,
+  reveal,
   setMode,
   startAutoSave,
   startPuzzle,
@@ -14,30 +18,39 @@ import {
 } from "@/state/store";
 import { getPuzzleSupply } from "@/state/supply";
 import { Board } from "@/ui/board/Board";
-import { ModeToggle } from "@/ui/controls/ModeToggle";
+import { GameActions } from "@/ui/controls/GameActions";
+import { PuzzleSettings } from "@/ui/controls/PuzzleSettings";
+import { ConfirmDialog } from "@/ui/dialog/ConfirmDialog";
+import { CONFIRM_COPY, type ConfirmRequest } from "./confirmCopy";
 import { EndPanel } from "./EndPanel";
+import { DIFFICULTY_LABEL } from "./format";
+import { createPuzzleRequester, errorMessage, IDLE, type RequestState } from "./puzzleRequest";
 import { Timer } from "./Timer";
 import { useGameStore } from "./useGameStore";
 import styles from "./Game.module.css";
 
-const DIFFICULTY_LABEL: Record<Difficulty, string> = { easy: "쉬움", hard: "어려움" };
+/** 생성이 이보다 오래 걸리면 취소 버튼을 보여준다 (§5.4 "오래 걸리면 취소") */
+export const CANCEL_DELAY_MS = 1000;
 
-type LoadState = { kind: "idle" } | { kind: "loading" } | { kind: "error"; message: string };
+type InitState = { kind: "pending" } | { kind: "done" } | { kind: "error"; message: string };
 
 /**
  * 게임 루트 (클라이언트 전용). 저장된 퍼즐 복원·자동 저장·탭 숨김 시 타이머 정지를 맡고,
- * 보드·타이머·입력 모드·클리어 화면을 배치한다. 설정 바·정답 확인·초기화는 t8.
+ * 설정 바 → 정보 줄(크기·난이도·타이머) → 보드 → 종료 안내 → 하단 조작 바 순서로 배치한다(§10.3).
  */
 export function Game() {
   const { game, settings } = useGameStore();
-  const [load, setLoad] = useState<LoadState>({ kind: "idle" });
+  const [init, setInit] = useState<InitState>({ kind: "pending" });
+  const [request, setRequest] = useState<RequestState>(IDLE);
+  const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
 
   // 복원 또는 첫 퍼즐 (§11.4)
   useEffect(() => {
     let alive = true;
-    initGame(getPuzzleSupply().provide).catch((err: unknown) => {
-      if (alive) setLoad({ kind: "error", message: errorMessage(err) });
-    });
+    initGame(getPuzzleSupply().provide).then(
+      () => alive && setInit({ kind: "done" }),
+      (err: unknown) => alive && setInit({ kind: "error", message: errorMessage(err) }),
+    );
     return () => {
       alive = false;
     };
@@ -56,67 +69,141 @@ export function Game() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  const startNew = useCallback(async (size: number, difficulty: Difficulty) => {
-    setLoad({ kind: "loading" });
-    try {
-      const puzzle = await getPuzzleSupply().provide(size, difficulty);
-      updateSettings({ size, difficulty });
-      startPuzzle(puzzle);
-      setLoad({ kind: "idle" });
-    } catch (err) {
-      setLoad({ kind: "error", message: errorMessage(err) });
-    }
-  }, []);
+  // 새 문제 요청: 한 번에 하나, 취소 가능 (§5.4)
+  const requester = useMemo(
+    () =>
+      createPuzzleRequester({
+        provide: (size, difficulty, options) =>
+          getPuzzleSupply().provide(size, difficulty, options),
+        onPuzzle: (puzzle: Puzzle, size, difficulty) => {
+          updateSettings({ size, difficulty });
+          startPuzzle(puzzle);
+        },
+        onChange: setRequest,
+      }),
+    [],
+  );
+  useEffect(() => () => requester.cancel(), [requester]);
 
-  if (!game) {
-    return (
-      <section className={styles.game} aria-busy={load.kind !== "error"}>
-        <p className={styles.status} role="status">
-          {load.kind === "error"
-            ? `문제를 불러오지 못했습니다: ${load.message}`
-            : "문제를 준비하는 중…"}
-        </p>
-      </section>
-    );
-  }
+  const loading = request.kind === "loading";
 
-  const { puzzle, status } = game;
-  const playing = status === "playing";
+  /** 설정 바·종료 안내에서 새 문제를 고를 때. 진행 중인 퍼즐에 입력이 있으면 먼저 확인한다 (§3.7) */
+  const choosePuzzle = useCallback(
+    (size: number, difficulty: Difficulty) => {
+      if (shouldConfirmLeave(getSnapshot().game)) setConfirm({ kind: "leave", size, difficulty });
+      else void requester.request(size, difficulty);
+    },
+    [requester],
+  );
+
+  const onConfirm = () => {
+    const c = confirm;
+    setConfirm(null);
+    if (!c) return;
+    if (c.kind === "reveal") reveal();
+    else if (c.kind === "reset") reset();
+    else void requester.request(c.size, c.difficulty);
+  };
+
+  // 설정 바 선택 표시: 준비 중이거나 확인 중인 요청 → 현재 퍼즐 → 마지막 설정
+  const shown =
+    request.kind === "loading"
+      ? request
+      : confirm?.kind === "leave"
+        ? confirm
+        : game
+          ? { size: game.puzzle.rows, difficulty: game.puzzle.difficulty }
+          : { size: settings.size, difficulty: settings.difficulty };
+
+  const copy = CONFIRM_COPY[confirm?.kind ?? "reveal"];
+  const status = game?.status;
 
   return (
     <section className={styles.game} aria-label="게임">
+      <PuzzleSettings
+        size={shown.size}
+        difficulty={shown.difficulty}
+        disabled={!game && init.kind === "pending"}
+        onSelect={choosePuzzle}
+      />
+
       <div className={styles.info}>
-        <span className={styles.kind}>
-          {puzzle.rows}×{puzzle.cols} · {DIFFICULTY_LABEL[puzzle.difficulty]}
-        </span>
-        <Timer running={game.timerStartedAt != null} />
+        {loading ? (
+          <LoadingStatus key={request.id} onCancel={requester.cancel} />
+        ) : game ? (
+          <span className={styles.kind}>
+            {game.puzzle.rows}×{game.puzzle.cols} · {DIFFICULTY_LABEL[game.puzzle.difficulty]}
+          </span>
+        ) : (
+          <span className={styles.status} role="status">
+            {init.kind === "error" ? "" : "문제를 준비하는 중…"}
+          </span>
+        )}
+        {game && <Timer running={game.timerStartedAt != null} />}
       </div>
 
-      <Board game={game} mode={settings.mode} onTapEdge={tap} />
-
-      {playing ? (
-        <div className={styles.controls}>
-          <ModeToggle mode={settings.mode} onChange={setMode} />
-        </div>
-      ) : (
-        <EndPanel
-          status={status}
-          elapsedMs={game.elapsedMs}
-          kind={{ size: puzzle.rows, difficulty: puzzle.difficulty }}
-          busy={load.kind === "loading"}
-          onStart={startNew}
-        />
-      )}
-
-      {load.kind === "error" && (
-        <p className={styles.status} role="alert">
-          문제를 불러오지 못했습니다: {load.message}
+      {(request.kind === "error" || (!game && init.kind === "error")) && (
+        <p className={styles.error} role="alert">
+          문제를 불러오지 못했습니다:{" "}
+          {request.kind === "error" ? request.message : init.kind === "error" ? init.message : ""}
         </p>
       )}
+
+      {game && (
+        <>
+          <Board game={game} mode={settings.mode} onTapEdge={tap} disabled={loading} />
+
+          {status !== "playing" && status && (
+            <EndPanel
+              status={status}
+              elapsedMs={game.elapsedMs}
+              kind={{ size: game.puzzle.rows, difficulty: game.puzzle.difficulty }}
+              busy={loading}
+              onStart={choosePuzzle}
+            />
+          )}
+
+          <GameActions
+            mode={settings.mode}
+            playing={status === "playing"}
+            disabled={loading}
+            onModeChange={setMode}
+            onReveal={() => setConfirm({ kind: "reveal" })}
+            onReset={() => setConfirm({ kind: "reset" })}
+          />
+        </>
+      )}
+
+      <ConfirmDialog
+        open={confirm != null}
+        title={copy.title}
+        description={copy.description}
+        confirmLabel={copy.confirmLabel}
+        danger={copy.danger}
+        onConfirm={onConfirm}
+        onCancel={() => setConfirm(null)}
+      />
     </section>
   );
 }
 
-function errorMessage(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
+/** 새 문제 준비 중 표시. CANCEL_DELAY_MS가 지나도 끝나지 않으면 취소 버튼을 보여준다 */
+function LoadingStatus({ onCancel }: { onCancel: () => void }) {
+  const [showCancel, setShowCancel] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setShowCancel(true), CANCEL_DELAY_MS);
+    return () => clearTimeout(id);
+  }, []);
+  return (
+    <span className={styles.loading}>
+      <span className={styles.status} role="status">
+        문제를 준비하는 중…
+      </span>
+      {showCancel && (
+        <button type="button" className={styles.button} onClick={onCancel}>
+          취소
+        </button>
+      )}
+    </span>
+  );
 }

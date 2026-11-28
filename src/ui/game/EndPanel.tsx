@@ -2,16 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import type { Difficulty, PuzzleStatus } from "@/core/types";
-import { formatElapsed } from "./format";
+import { DIFFICULTY_LABEL, formatElapsed } from "./format";
 import { nextPuzzleKind, type PuzzleKind } from "./nextPuzzle";
 import styles from "./Game.module.css";
-
-const DIFFICULTY_LABEL: Record<Difficulty, string> = { easy: "쉬움", hard: "어려움" };
 
 /**
  * 종료된 퍼즐 아래 안내 (§3.4, §3.5, §11.4).
  * - cleared: 소요 시간, "다음 문제", "같은 크기·난이도 새 문제"
- * - revealed: "정답을 확인한 퍼즐입니다" + "새 문제" (정답 확인 버튼 자체는 t8)
+ * - revealed: "정답을 확인한 퍼즐입니다" + "새 문제"
+ * 준비 중 표시는 게임 상단 정보 줄이 맡는다(취소 버튼 포함).
  */
 export function EndPanel({
   status,
@@ -71,11 +70,6 @@ export function EndPanel({
           {status === "cleared" ? "같은 크기·난이도 새 문제" : "새 문제"}
         </button>
       </div>
-      {busy && (
-        <p className={styles.status} role="status">
-          문제를 준비하는 중…
-        </p>
-      )}
     </div>
   );
 }

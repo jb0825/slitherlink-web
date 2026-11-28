@@ -36,7 +36,7 @@
    * 세로는 화면 높이에서 보드 위아래 UI(제목·설정·조작 바) 몫을 뺀다. 너무 작아지지 않게 최소값을 둔다.
    * 100%는 사용하는 요소(보드)의 부모 폭 기준으로 계산된다.
    */
-  --size-board-reserve: 280px;
+  --size-board-reserve: 360px;
   --size-board-min: 280px;
   --size-board-max: 720px;
   --size-board: min(

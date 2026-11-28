@@ -145,6 +145,14 @@ export function hasMarks(state: GameState): boolean {
   return state.edges.some((s) => s !== EdgeState.Empty);
 }
 
+/**
+ * 새 문제·크기·난이도 변경 전에 확인 대화상자가 필요한가 (§3.7).
+ * 진행 중(`playing`)이고 선이나 X가 하나라도 있을 때만. 종료된 퍼즐·빈 보드는 바로 바꾼다.
+ */
+export function shouldConfirmLeave(state: GameState | null): boolean {
+  return state != null && state.status === "playing" && hasMarks(state);
+}
+
 /** 탭 후 변 상태 (§3.1): 빈 변 → 현재 모드 표시, 표시된 변 → 지움 */
 export function nextEdgeState(current: EdgeState, mode: InputMode): EdgeState {
   if (current !== EdgeState.Empty) return EdgeState.Empty;
