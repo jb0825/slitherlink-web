@@ -283,15 +283,15 @@ t0 셋업
 
 ---
 
-## t6. 저장소·게임 상태 `⬜ 대기`
+## t6. 저장소·게임 상태 `🟨 진행 중`
 
 브랜치: `feat/t6-storage-state` · 선행: t1
 
 ### t6-1. storage 모듈 (§11.1)
-- [ ] `src/state/storage.ts` 하나로 localStorage 접근을 감쌈
-- [ ] 서버 렌더(정적 export 빌드) 중에는 `window`가 없으므로 접근하지 않음
-- [ ] 모든 읽기/쓰기 `try/catch`, 실패 시 조용히 무시
-- [ ] 키에 스키마 버전 `v1`, 버전 불일치 데이터는 버림
+- [x] `src/state/storage.ts` 하나로 localStorage 접근을 감쌈
+- [x] 서버 렌더(정적 export 빌드) 중에는 `window`가 없으므로 접근하지 않음
+- [x] 모든 읽기/쓰기 `try/catch`, 실패 시 조용히 무시
+- [x] 키에 스키마 버전 `v1`, 버전 불일치 데이터는 버림
 
 ### t6-2. 게임 상태 store (§11.2)
 - [ ] `src/state/store.ts` — 현재 퍼즐 전체, 변 상태, 경과 시간, 상태(`playing/cleared/revealed`)
@@ -314,7 +314,7 @@ t0 셋업
 - [ ] 손상 데이터, 저장소 접근 불가 상황 테스트
 
 **머지 조건**
-- [ ] t5-3의 임시 저장 코드가 있다면 storage 모듈로 교체
+- [x] t5-3의 임시 저장 코드가 있다면 storage 모듈로 교체
 - [ ] 테스트 전부 통과
 
 ---

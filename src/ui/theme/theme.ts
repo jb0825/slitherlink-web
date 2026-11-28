@@ -1,11 +1,13 @@
 // 테마 설정 (AGENTS.md §9). React에 의존하지 않는 부분.
 
+import { STORAGE_KEYS } from "@/state/storage";
+
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
 export const THEME_PREFERENCES: readonly ThemePreference[] = ["light", "dark", "system"];
 export const DEFAULT_THEME: ThemePreference = "system";
-export const THEME_STORAGE_KEY = "slitherlink:v1:theme";
+export const THEME_STORAGE_KEY = STORAGE_KEYS.theme;
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 export function isThemePreference(value: unknown): value is ThemePreference {
