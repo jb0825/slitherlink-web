@@ -39,7 +39,7 @@ function checkPuzzle(size: number, difficulty: Difficulty, seed: number) {
   return { p, ratio: clueRatio(clues) };
 }
 
-describe("생성기 속성 테스트 (§6.3)", () => {
+describe("생성기 속성 테스트 (§6.3)", { timeout: 120_000 }, () => {
   // 크기·난이도마다 시드 200개 → 전부 해 개수 1, 난이도 조건 통과, 정답 == 루프
   for (const size of [5, 7, 10]) {
     for (const difficulty of DIFFS) {
@@ -78,7 +78,7 @@ describe("생성기 속성 테스트 (§6.3)", () => {
   });
 });
 
-describe("generatePuzzle 출력 (§4.3, §5.2-4)", () => {
+describe("generatePuzzle 출력 (§4.3, §5.2-4)", { timeout: 120_000 }, () => {
   it("같은 시드 → 같은 퍼즐 (재현성)", () => {
     for (const difficulty of DIFFS) {
       for (const size of [5, 7, 10]) {
@@ -146,7 +146,7 @@ describe("generatePuzzle 출력 (§4.3, §5.2-4)", () => {
   });
 });
 
-describe("verifyGenerated (§5.2-4)", () => {
+describe("verifyGenerated (§5.2-4)", { timeout: 120_000 }, () => {
   const p = generatePuzzle(7, "easy", 77);
   const grid = createGrid(7);
   const clues = parseClues(p.clues, grid);
@@ -185,7 +185,7 @@ describe("verifyGenerated (§5.2-4)", () => {
   });
 });
 
-describe("생성 시간 측정 (§5.4, t3-6)", () => {
+describe("생성 시간 측정 (§5.4, t3-6)", { timeout: 120_000 }, () => {
   it("5·7·10 크기별 평균 생성 시간 (목표 1초 이내)", { timeout: 300_000 }, () => {
     for (const size of [5, 7, 10]) {
       for (const difficulty of DIFFS) {

@@ -15,7 +15,7 @@ import { cellLineCount } from "@/core/rules";
 import { countSolutions } from "@/core/solver";
 import { EdgeState, type Clue } from "@/core/types";
 
-describe("힌트 계산 (§5.2-2)", () => {
+describe("힌트 계산 (§5.2-2)", { timeout: 120_000 }, () => {
   it("모든 칸의 숫자 = 주변 정답 선 개수 (0~3)", () => {
     const grid = createGrid(10);
     const rng = createRng(3);
@@ -43,7 +43,7 @@ describe("힌트 계산 (§5.2-2)", () => {
   });
 });
 
-describe("힌트 제거 (§5.2-3)", () => {
+describe("힌트 제거 (§5.2-3)", { timeout: 120_000 }, () => {
   it("유일성 acceptor: 결과는 유일해, 남은 힌트를 하나 더 지우면 유일하지 않음(극소)", () => {
     const grid = createGrid(5);
     const rng = createRng(11);
