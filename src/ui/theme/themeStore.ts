@@ -1,7 +1,7 @@
 // 테마 설정 store (브라우저 전용). useSyncExternalStore로 구독한다.
-//
-// TODO(t6): localStorage 직접 접근은 임시 구현이다. t6의 src/state/storage.ts가 생기면
-// readRaw/writeRaw를 storage 모듈로 교체한다. 값 형식(JSON 문자열)은 그대로 유지한다.
+// 저장소 접근은 src/state/storage.ts를 거친다(§11.1). 값 형식은 JSON 문자열("light" 등)이며
+// layout.tsx의 인라인 스크립트(THEME_INIT_SCRIPT)가 같은 키·형식을 직접 읽는다.
+import { readRaw as readStorage, writeRaw as writeStorage } from "@/state/storage";
 import {
   DARK_QUERY,
   DEFAULT_THEME,
@@ -12,21 +12,9 @@ import {
   type ThemePreference,
 } from "./theme";
 
-function readRaw(): string | null {
-  try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function writeRaw(value: string): void {
-  try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, value);
-  } catch {
-    // 시크릿 모드·용량 초과·차단: 저장만 조용히 실패한다 (§11.1)
-  }
-}
+const readRaw = () => readStorage(THEME_STORAGE_KEY);
+// 시크릿 모드·용량 초과·차단이면 저장만 조용히 실패한다 (§11.1)
+const writeRaw = (value: string) => void writeStorage(THEME_STORAGE_KEY, value);
 
 function systemIsDark(): boolean {
   try {
