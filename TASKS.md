@@ -79,7 +79,7 @@ t0 셋업
 - [x] 문제 묶음 검증 단계 자리 마련 (t4-3에서 연결)
 
 **머지 조건**
-- [ ] 새로 clone한 저장소에서 `pnpm install && pnpm test && pnpm build` 성공
+- [x] 새로 clone한 저장소에서 `pnpm install && pnpm test && pnpm build` 성공
 - [ ] CI 통과
 
 ---
