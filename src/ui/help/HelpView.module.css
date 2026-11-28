@@ -1,0 +1,184 @@
+/*
+ * 도움말 화면 (§3.10). 폭·간격은 통계 화면(StatsView.module.css)과 같다:
+ * 태블릿까지는 본문을 가득 채우고, 더 넓은 화면에서는 --size-content에서 멈추고 가운데 둔다.
+ * 간격·글자 크기는 §10 스케일만 쓴다.
+ */
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--size-content);
+  margin: 0 auto;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-md);
+  font-weight: 600;
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--font-md);
+  line-height: 1.5;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+/* 예시 보드 묶음: 데스크톱 4열, 모바일 2열 */
+.examples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example {
+  display: flex;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+}
+
+/* 게임 보드와 같은 테두리·표면. 높이는 격자 비율(인라인 aspect-ratio)로 정한다 */
+.board {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-sm);
+  line-height: 1.4;
+}
+
+.ok,
+.bad {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.ok {
+  color: var(--color-clue-cleared);
+}
+
+.bad {
+  color: var(--color-clue-error);
+}
+
+.mark {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+/* 조작·버튼 설명 목록: 버튼 표시 열 폭을 맞춰 설명 글자가 같은 x에서 시작하게 한다(subgrid) */
+.items {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+/* 실제 버튼과 같은 높이·모서리·테두리의 표시(누를 수 없음) */
+.key {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.keyPrimary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.icon {
+  display: inline-flex;
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  min-width: 0;
+}
+
+.itemName {
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.itemDesc {
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .help {
+    gap: var(--space-5);
+  }
+
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -155,3 +155,23 @@ export function LogoIcon(props: IconProps) {
     </Svg>
   );
 }
+
+/** 도움말: 원 안의 물음표 */
+export function HelpIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7" />
+      <circle cx="12" cy="17" r="0.5" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** 도움말 예시: 규칙에 맞음 */
+export function CheckIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </Svg>
+  );
+}
