@@ -6,7 +6,8 @@ import { Segmented, type SegmentedOption } from "./Segmented";
 
 const OPTIONS: readonly SegmentedOption<InputMode>[] = [
   { value: "line", label: "선 그리기", icon: <LineIcon /> },
-  { value: "cross", label: "X 그리기", icon: <CrossIcon /> },
+  // X는 아이콘이 대신한다. 스크린 리더에는 "X 그리기"로 읽힌다
+  { value: "cross", label: "그리기", icon: <CrossIcon />, ariaLabel: "X 그리기" },
 ];
 
 /** 선 그리기 / X 그리기 입력 모드 토글 (§3.1) */

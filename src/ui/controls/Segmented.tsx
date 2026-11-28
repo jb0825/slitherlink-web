@@ -8,6 +8,8 @@ export interface SegmentedOption<T extends string | number> {
   readonly value: T;
   readonly label: string;
   readonly icon?: ReactNode;
+  /** 화면 글자만으로 뜻이 모자랄 때 스크린 리더용 이름 (예: 아이콘 X + "그리기" → "X 그리기") */
+  readonly ariaLabel?: string;
 }
 
 /**
@@ -56,6 +58,7 @@ export function Segmented<T extends string | number>({
             name={name}
             value={o.value}
             checked={value === o.value}
+            aria-label={o.ariaLabel}
             onChange={() => onChange(o.value)}
           />
           <span className={styles.label}>
