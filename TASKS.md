@@ -268,8 +268,8 @@ t0 셋업
 - [x] 선택값 저장 (storage 모듈 전이라면 임시 구현 후 t6에서 교체)
 
 ### t5-4. 첫 로드 깜빡임 방지 (§9)
-- [ ] `src/app/layout.tsx` `<head>` 인라인 스크립트로 렌더 전 `data-theme` 지정
-- [ ] `<html suppressHydrationWarning>`, 콘솔에 하이드레이션 경고 없음
+- [x] `src/app/layout.tsx` `<head>` 인라인 스크립트로 렌더 전 `data-theme` 지정
+- [x] `<html suppressHydrationWarning>`, 콘솔에 하이드레이션 경고 없음
 
 ### t5-5. 공용 ConfirmDialog (§3.5)
 - [ ] `<dialog>` + `showModal()` 기반
