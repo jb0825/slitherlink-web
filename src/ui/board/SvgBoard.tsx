@@ -136,16 +136,6 @@ function Clues({
     const c = cell % grid.cols;
     out.push(
       <g key={cell} data-clue-status={status}>
-        {/* 초과: 색 외 형태 차이로 테두리 원을 함께 그린다 (§3.3 색각 이상 대응) */}
-        {status === "error" && (
-          <circle
-            className={styles.errorRing}
-            cx={c + 0.5}
-            cy={r + 0.5}
-            r={0.4}
-            strokeWidth={0.05}
-          />
-        )}
         <text
           className={STATUS_CLASS[status]}
           x={c + 0.5}

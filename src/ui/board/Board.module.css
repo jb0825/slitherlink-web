@@ -55,25 +55,21 @@
   fill: none;
 }
 
-/* 힌트 숫자 (§3.3): 기본 / 충족(색 + 굵기) / 초과(색 + 굵기 + 테두리 원) */
+/*
+ * 힌트 숫자 (§3.3): 기본 / 충족 / 초과는 색만 다르다. 크기·굵기는 모두 같다.
+ * 충족은 "정답"이 아니라 "이 칸은 다 찼다"는 뜻이라 초록 대신 한 발 물러나는 회색을 쓴다.
+ */
 .clue {
   fill: var(--color-text);
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
 .satisfied {
   fill: var(--color-clue-satisfied);
-  font-weight: 800;
 }
 
 .error {
   fill: var(--color-clue-error);
-  font-weight: 800;
-}
-
-.errorRing {
-  fill: none;
-  stroke: var(--color-clue-error);
 }

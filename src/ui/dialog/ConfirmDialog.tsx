@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type MouseEvent, type SyntheticEvent } from "react";
+import buttonStyles from "@/ui/controls/Button.module.css";
 import styles from "./ConfirmDialog.module.css";
 
 export interface ConfirmDialogProps {
@@ -82,12 +83,12 @@ export function ConfirmDialog({
           </p>
         )}
         <div className={styles.actions}>
-          <button ref={cancelRef} type="button" className={styles.button} onClick={onCancel}>
+          <button ref={cancelRef} type="button" className={buttonStyles.button} onClick={onCancel}>
             {cancelLabel}
           </button>
           <button
             type="button"
-            className={`${styles.button} ${danger ? styles.danger : styles.primary}`}
+            className={`${buttonStyles.button} ${danger ? buttonStyles.danger : buttonStyles.primary}`}
             onClick={onConfirm}
           >
             {confirmLabel}

@@ -54,19 +54,21 @@ describe.each(Object.entries(themes))("%s 테마", (_name, t) => {
     for (const name of REQUIRED) expect(t[name], name).toBeDefined();
   });
 
-  // 텍스트·힌트 숫자·충족·초과 색: 배경과 보드 표면 모두에서 4.5:1 이상
-  it.each(["--color-text", "--color-text-muted", "--color-clue-satisfied", "--color-clue-error"])(
-    "%s 대비 ≥ 4.5:1",
-    (fg) => {
-      for (const bg of ["--color-bg", "--color-surface"]) {
-        expect(contrast(t[fg], t[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
-      }
-    },
-  );
+  // 텍스트·힌트 숫자·초과 색: 배경과 보드 표면 모두에서 4.5:1 이상
+  it.each(["--color-text", "--color-text-muted", "--color-clue-error"])("%s 대비 ≥ 4.5:1", (fg) => {
+    for (const bg of ["--color-bg", "--color-surface"]) {
+      expect(contrast(t[fg], t[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 
   // 버튼 글자: 강조·위험 버튼 배경 위 글자 4.5:1 이상
   it.each(["--color-accent", "--color-clue-error"])("--color-on-accent on %s ≥ 4.5:1", (bg) => {
     expect(contrast(t["--color-on-accent"], t[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // 충족 숫자: 다 채운 칸이라 일부러 연하게 물러나 보이게 한다. 보드 표면 위 3:1 이상 (§3.3)
+  it("--color-clue-satisfied 대비 ≥ 3:1", () => {
+    expect(contrast(t["--color-clue-satisfied"], t["--color-surface"])).toBeGreaterThanOrEqual(3);
   });
 
   // 비텍스트 그래픽(선·정답 선·점·강조): WCAG 1.4.11 기준 3:1 이상
