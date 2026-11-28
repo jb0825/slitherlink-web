@@ -383,6 +383,11 @@ tests/
 | `--color-accent` | 버튼, 선택된 모드 |
 | `--color-hover` | 변 hover 미리보기(포인터 기기만) |
 | `--color-solution` | 정답 확인 시 표시되는 정답 선 |
+| `--color-border` | 패널·버튼 테두리 (t5에서 추가) |
+| `--color-on-accent` | 강조·위험 색 배경 위 글자 (t5에서 추가, 대비 4.5:1 이상) |
+| `--color-backdrop` | 대화상자 배경막 (t5에서 추가) |
+
+- 토큰 값은 `src/ui/theme/tokens.css`에 있고, 대비 기준은 `tests/ui/contrast.test.ts`가 검사한다.
 
 ---
 
@@ -424,6 +429,9 @@ tests/
 ### 10.3 기타
 
 - 모서리 반경: `--radius-sm` 6px, `--radius-md` 10px 두 가지만 사용.
+- 길이 값(px 등)은 `src/ui/theme/tokens.css`에서만 정의한다. 간격·글자·모서리 외 크기도 토큰으로 둔다
+  (예: 터치 최소 크기 `--size-touch` 44px, 대화상자 폭 `--size-dialog`). 다른 CSS에는 `0`과 테두리용 `1px`·`2px`만 허용하며,
+  `pnpm check:css`(`pnpm lint`에 포함)가 검사한다. `@media` 브레이크포인트는 검사 대상이 아니다.
 - 선 두께는 셀 크기에 비례(약 10~12%), X는 선보다 작고 옅게.
 - 보드는 화면 안에서 가로·세로 중 짧은 쪽에 맞춰 정사각형으로 표시.
 - 화면 구성: 상단(제목·테마 선택) → 설정 바(크기·난이도·새 문제) → 보드 → 하단 조작 바(선/X 모드 토글). 모바일에서 모드 토글은 엄지가 닿는 하단에 둔다.
