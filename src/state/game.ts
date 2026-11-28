@@ -13,6 +13,7 @@ import {
 } from "@/core/config";
 import { createGrid, type Grid } from "@/core/grid";
 import { isSolved, sameLines } from "@/core/rules";
+import { countProgress, type Stats } from "@/core/stats";
 import {
   createEdgeStates,
   parseClues,
@@ -76,7 +77,7 @@ export interface GameState {
   readonly elapsedMs: number;
   /** 타이머가 돌고 있으면 시작 시각(ms), 멈춰 있으면 null. 저장하지 않는다 */
   readonly timerStartedAt: number | null;
-  /** 통계 중복 집계 방지 플래그 (§12.2). 통계 증가와 함께 t9에서 켠다. 초기화로 되돌리지 않는다 */
+  /** 통계 중복 집계 방지 플래그 (§12.2). 통계 증가와 함께 켠다(applyStats). 초기화로 되돌리지 않는다 */
   readonly playCounted: boolean;
   readonly clearCounted: boolean;
 }
@@ -151,6 +152,31 @@ export function hasMarks(state: GameState): boolean {
  */
 export function shouldConfirmLeave(state: GameState | null): boolean {
   return state != null && state.status === "playing" && hasMarks(state);
+}
+
+/**
+ * 입력 뒤 통계 반영 (§12.2): 처음으로 선·X가 생기면 플레이 +1, 처음 클리어하면 클리어 +1.
+ * 플래그도 함께 켠다. 변화가 없으면 같은 game·stats 객체를 돌려주고 changed = false.
+ * 정답 확인(revealSolution) 뒤에는 부르지 않는다: 정답 선은 플레이어 입력이 아니다.
+ */
+export function applyStats(
+  game: GameState,
+  stats: Stats,
+): { game: GameState; stats: Stats; changed: boolean } {
+  const r = countProgress(stats, {
+    size: game.puzzle.rows,
+    difficulty: game.puzzle.difficulty,
+    marked: hasMarks(game),
+    cleared: game.status === "cleared",
+    playCounted: game.playCounted,
+    clearCounted: game.clearCounted,
+  });
+  if (!r.changed) return { game, stats, changed: false };
+  return {
+    game: { ...game, playCounted: r.playCounted, clearCounted: r.clearCounted },
+    stats: r.stats,
+    changed: true,
+  };
 }
 
 /** 탭 후 변 상태 (§3.1): 빈 변 → 현재 모드 표시, 표시된 변 → 지움 */
