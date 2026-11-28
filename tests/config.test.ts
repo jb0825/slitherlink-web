@@ -7,6 +7,7 @@ import {
   enabledSizes,
   isDifficulty,
   isEnabledSize,
+  puzzleSource,
 } from "@/core/config";
 
 describe("크기·난이도 설정 (§8)", () => {
@@ -36,5 +37,11 @@ describe("크기·난이도 설정 (§8)", () => {
   it("기본값은 활성 크기·유효 난이도다", () => {
     expect(isEnabledSize(DEFAULT_SIZE)).toBe(true);
     expect(isDifficulty(DEFAULT_DIFFICULTY)).toBe(true);
+  });
+
+  it("크기별 공급 방식 (§5.5): 1차 크기는 묶음 → 런타임, 30은 묶음만", () => {
+    for (const n of [5, 7, 10]) expect(puzzleSource(n)).toEqual({ pack: true, runtime: true });
+    expect(puzzleSource(30)).toEqual({ pack: true, runtime: false });
+    expect(puzzleSource(6)).toEqual({ pack: false, runtime: true });
   });
 });

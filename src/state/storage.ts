@@ -17,6 +17,7 @@ export const STORAGE_KEYS = {
   settings: key("settings"),
   theme: key("theme"),
   stats: key("stats"),
+  served: key("served"),
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

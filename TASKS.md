@@ -214,36 +214,36 @@ t0 셋업
 
 ---
 
-## t4. Worker·문제 묶음 `⬜ 대기`
+## t4. Worker·문제 묶음 `🟨 진행 중`
 
 브랜치: `feat/t4-worker-packs` · 선행: t3
 
 ### t4-1. 생성 Worker (§5.4)
-- [ ] `generator.worker.ts`에서 생성 실행
-- [ ] 요청/응답/취소 메시지 정의
-- [ ] 메인 스레드용 래퍼(Promise 기반, 취소 지원) — 클라이언트에서만 Worker 생성 (§7.1.1)
-- [ ] `pnpm build`(정적 export)에서 Worker 번들이 `out/`에 포함되고 동작함
+- [x] `generator.worker.ts`에서 생성 실행
+- [x] 요청/응답/취소 메시지 정의 — 생성 중 Worker는 메시지를 받을 수 없어 취소는 `terminate()`로 구현 (AGENTS.md §5.4)
+- [x] 메인 스레드용 래퍼(Promise 기반, 취소 지원) — 클라이언트에서만 Worker 생성 (§7.1.1)
+- [x] `pnpm build`(정적 export)에서 Worker 번들이 `out/`에 포함되고 동작함 (임시 확인 컴포넌트로 `out/`을 정적 서버에 띄워 생성·취소 확인, UI 연결은 t7)
 
 ### t4-2. 묶음 생성 스크립트 (§5.5)
-- [ ] `scripts/generate-pack.ts` — 크기·난이도·개수·시작 시드 인자 (`tsx`로 실행, `pnpm gen:pack` 스크립트)
-- [ ] `public/packs/`에 JSON 출력
+- [x] `scripts/generate-pack.ts` — 크기·난이도·개수·시작 시드 인자 (`tsx`로 실행, `pnpm gen:pack` 스크립트)
+- [x] `public/packs/`에 JSON 출력 (`--all`은 `scripts/pack-plan.ts` 목록대로 전부 생성)
 
 ### t4-3. 묶음 검증 스크립트 (§5.5)
-- [ ] `scripts/verify-pack.ts` — 모든 문제 재검증, 실패 시 종료 코드 1 (`pnpm verify:pack` 스크립트)
-- [ ] CI에 연결 (t0-5 자리)
+- [x] `scripts/verify-pack.ts` — 모든 문제 재검증, 실패 시 종료 코드 1 (`pnpm verify:pack` 스크립트)
+- [x] CI에 연결 (t0-5 자리)
 
 ### t4-4. 1차 크기 묶음 생성
-- [ ] 5·7·10 × 쉬움·어려움 묶음 생성
-- [ ] 검증 스크립트 통과
+- [x] 5·7·10 × 쉬움·어려움 묶음 생성 (각 100개, 쉬움 시드 1~, 어려움 시드 1000001~)
+- [x] 검증 스크립트 통과
 
 ### t4-5. 문제 공급 (§5.5)
-- [ ] 묶음에서 먼저 꺼내고, 소진되면 Worker로 생성
-- [ ] 이미 낸 문제는 다시 내지 않음 (출제 이력 저장 위치는 t6에서 연결)
-- [ ] 크기별 공급 방식을 설정값으로 조정 가능
+- [x] 묶음에서 먼저 꺼내고, 소진되면 Worker로 생성 (`src/state/supply.ts`)
+- [x] 이미 낸 문제는 다시 내지 않음 (출제 이력 `slitherlink:v1:served`, storage 모듈로 저장)
+- [x] 크기별 공급 방식을 설정값으로 조정 가능 (`SIZES`의 `source`)
 
 **머지 조건**
 - [ ] CI에서 묶음 검증 통과
-- [ ] 생성 중 메인 스레드가 멈추지 않음을 확인
+- [x] 생성 중 메인 스레드가 멈추지 않음을 확인 (정적 빌드에서 30×30 어려움 생성 1.5초 동안 메인 스레드 최대 공백 4.7ms, 2026-11-28)
 
 ---
 

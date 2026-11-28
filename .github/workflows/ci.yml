@@ -36,14 +36,9 @@ jobs:
       - name: Test (core 커버리지 90% 이상)
         run: pnpm test:coverage
 
-      # 문제 묶음 검증 (AGENTS.md §5.5). t4-3에서 scripts/verify-pack.ts와 연결한다.
+      # 문제 묶음 검증 (AGENTS.md §5.1, §5.5): public/packs/의 모든 문제를 솔버로 재검증
       - name: Verify puzzle packs
-        run: |
-          if node -e "process.exit(require('./package.json').scripts?.['verify:pack'] ? 0 : 1)"; then
-            pnpm verify:pack
-          else
-            echo "verify:pack 스크립트가 아직 없습니다 (t4-3에서 연결)."
-          fi
+        run: pnpm verify:pack
 
       - name: Build (static export)
         run: pnpm build

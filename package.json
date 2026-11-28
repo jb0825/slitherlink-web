@@ -12,7 +12,9 @@
     "test:coverage": "vitest run --coverage",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:css": "tsx scripts/check-css-scale.ts"
+    "check:css": "tsx scripts/check-css-scale.ts",
+    "gen:pack": "tsx scripts/generate-pack.ts",
+    "verify:pack": "tsx scripts/verify-pack.ts"
   },
   "dependencies": {
     "next": "16.4.6",

@@ -200,7 +200,7 @@ export function setMode(mode: InputMode): void {
 
 /**
  * 새 퍼즐 공급자. 유일해가 검증된 퍼즐만 돌려줘야 한다(§5.1).
- * 묶음 → 소진 시 Worker 생성 순서의 실제 공급은 t4-5에서 연결한다.
+ * 앱에서는 supply.ts의 getPuzzleSupply().provide(묶음 → 소진 시 Worker 생성)를 넘긴다.
  */
 export type PuzzleProvider = (size: number, difficulty: Difficulty) => Promise<Puzzle>;
 
