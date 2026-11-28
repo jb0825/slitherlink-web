@@ -247,39 +247,39 @@ t0 셋업
 
 ---
 
-## t5. 디자인 시스템·테마 `⬜ 대기`
+## t5. 디자인 시스템·테마 `✅ 완료`
 
 브랜치: `feat/t5-theme` · 선행: t0 (t1과 병렬 가능하나 순서상 t1 다음 권장)
 
 ### t5-1. 크기 토큰 (§10)
-- [ ] 간격 `--space-1`~`--space-7`
-- [ ] 글자 크기 `--font-xs`~`--font-xl`
-- [ ] 모서리 `--radius-sm`, `--radius-md`
-- [ ] 토큰은 `src/ui/theme/tokens.css`에 정의하고 `src/app/layout.tsx`에서 전역 import
-- [ ] 스케일 밖 px 값을 막는 lint 규칙(stylelint 등) 또는 검사 스크립트 (`*.css`, `*.module.css` 대상)
+- [x] 간격 `--space-1`~`--space-7`
+- [x] 글자 크기 `--font-xs`~`--font-xl`
+- [x] 모서리 `--radius-sm`, `--radius-md`
+- [x] 토큰은 `src/ui/theme/tokens.css`에 정의하고 `src/app/layout.tsx`에서 전역 import
+- [x] 스케일 밖 px 값을 막는 lint 규칙(stylelint 등) 또는 검사 스크립트 (`*.css`, `*.module.css` 대상)
 
 ### t5-2. 색상 토큰 (§9.1)
-- [ ] 라이트/다크 두 벌의 색상 토큰 정의 (`--color-solution` 포함)
-- [ ] 텍스트·숫자·충족·초과 색 대비 4.5:1 이상 확인
+- [x] 라이트/다크 두 벌의 색상 토큰 정의 (`--color-solution` 포함)
+- [x] 텍스트·숫자·충족·초과 색 대비 4.5:1 이상 확인
 
 ### t5-3. 테마 설정 (§9)
-- [ ] `light | dark | system` 선택, 기본값 `system`
-- [ ] `system`일 때 OS 설정 변경 실시간 반영
-- [ ] 선택값 저장 (storage 모듈 전이라면 임시 구현 후 t6에서 교체)
+- [x] `light | dark | system` 선택, 기본값 `system`
+- [x] `system`일 때 OS 설정 변경 실시간 반영
+- [x] 선택값 저장 (storage 모듈 전이라면 임시 구현 후 t6에서 교체)
 
 ### t5-4. 첫 로드 깜빡임 방지 (§9)
-- [ ] `src/app/layout.tsx` `<head>` 인라인 스크립트로 렌더 전 `data-theme` 지정
-- [ ] `<html suppressHydrationWarning>`, 콘솔에 하이드레이션 경고 없음
+- [x] `src/app/layout.tsx` `<head>` 인라인 스크립트로 렌더 전 `data-theme` 지정
+- [x] `<html suppressHydrationWarning>`, 콘솔에 하이드레이션 경고 없음
 
 ### t5-5. 공용 ConfirmDialog (§3.5)
-- [ ] `<dialog>` + `showModal()` 기반
-- [ ] 첫 포커스 "취소", Esc·배경 클릭 = 취소
-- [ ] 위험 동작 버튼 스타일
-- [ ] 라이트/다크 모두에서 확인
+- [x] `<dialog>` + `showModal()` 기반
+- [x] 첫 포커스 "취소", Esc·배경 클릭 = 취소
+- [x] 위험 동작 버튼 스타일
+- [x] 라이트/다크 모두에서 확인
 
 **머지 조건**
-- [ ] 테마 전환이 새로고침 후에도 유지되고 깜빡임 없음
-- [ ] 스케일 검사 통과
+- [x] 테마 전환이 새로고침 후에도 유지되고 깜빡임 없음
+- [x] 스케일 검사 통과
 
 ---
 
