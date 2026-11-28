@@ -225,12 +225,12 @@ t0 셋업
 - [x] `pnpm build`(정적 export)에서 Worker 번들이 `out/`에 포함되고 동작함 (임시 확인 컴포넌트로 `out/`을 정적 서버에 띄워 생성·취소 확인, UI 연결은 t7)
 
 ### t4-2. 묶음 생성 스크립트 (§5.5)
-- [ ] `scripts/generate-pack.ts` — 크기·난이도·개수·시작 시드 인자 (`tsx`로 실행, `pnpm gen:pack` 스크립트)
-- [ ] `public/packs/`에 JSON 출력
+- [x] `scripts/generate-pack.ts` — 크기·난이도·개수·시작 시드 인자 (`tsx`로 실행, `pnpm gen:pack` 스크립트)
+- [x] `public/packs/`에 JSON 출력 (`--all`은 `scripts/pack-plan.ts` 목록대로 전부 생성)
 
 ### t4-3. 묶음 검증 스크립트 (§5.5)
-- [ ] `scripts/verify-pack.ts` — 모든 문제 재검증, 실패 시 종료 코드 1 (`pnpm verify:pack` 스크립트)
-- [ ] CI에 연결 (t0-5 자리)
+- [x] `scripts/verify-pack.ts` — 모든 문제 재검증, 실패 시 종료 코드 1 (`pnpm verify:pack` 스크립트)
+- [x] CI에 연결 (t0-5 자리)
 
 ### t4-4. 1차 크기 묶음 생성
 - [ ] 5·7·10 × 쉬움·어려움 묶음 생성
