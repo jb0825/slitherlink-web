@@ -7,7 +7,8 @@
 
 .info {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: var(--size-touch);
   justify-content: space-between;
   gap: var(--space-4);
   width: var(--size-board);
@@ -24,12 +25,41 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 설정 바 (§10.3): 크기·난이도·새 문제. 보드보다 넓게 쓰고, 좁은 화면에서는 줄바꿈한다 */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+}
+
 /* 하단 조작 바 (§10.3): 모바일에서 엄지가 닿는 보드 아래 */
 .controls {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--space-4);
   width: var(--size-board);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-sm);
+  color: var(--color-clue-error);
 }
 
 .status {

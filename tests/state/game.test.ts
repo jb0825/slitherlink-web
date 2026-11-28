@@ -14,6 +14,7 @@ import {
   resumeTimer,
   revealSolution,
   serializeGame,
+  shouldConfirmLeave,
   tapEdge,
   type GameState,
 } from "@/state/game";
@@ -147,6 +148,28 @@ describe("초기화 (§3.6)", () => {
   it("cleared 퍼즐은 초기화 불가", () => {
     const g = solve(createGame(makePuzzle(), T0));
     expect(resetGame(g, T0)).toBe(g);
+  });
+});
+
+describe("진행 중 새 문제 확인 (§3.7)", () => {
+  it("입력이 없는 playing 퍼즐은 확인 없이 바꾼다", () => {
+    expect(shouldConfirmLeave(null)).toBe(false);
+    expect(shouldConfirmLeave(createGame(makePuzzle(), T0))).toBe(false);
+  });
+  it("선이나 X가 하나라도 있으면 확인한다", () => {
+    const g = createGame(makePuzzle(), T0);
+    expect(shouldConfirmLeave(tapEdge(g, 0, "line", T0))).toBe(true);
+    expect(shouldConfirmLeave(tapEdge(g, 0, "cross", T0))).toBe(true);
+  });
+  it("모두 지우거나 초기화하면 다시 확인 없이 바꾼다", () => {
+    const g = tapEdge(createGame(makePuzzle(), T0), 0, "line", T0);
+    expect(shouldConfirmLeave(tapEdge(g, 0, "line", T0))).toBe(false);
+    expect(shouldConfirmLeave(resetGame(g, T0))).toBe(false);
+  });
+  it("종료된 퍼즐(cleared·revealed)은 확인하지 않는다", () => {
+    const g = createGame(makePuzzle(), T0);
+    expect(shouldConfirmLeave(solve(g))).toBe(false);
+    expect(shouldConfirmLeave(revealSolution(g, T0))).toBe(false);
   });
 });
 
