@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { canUndo, setMode, tap, undo } from "@/state/store";
 import { Board } from "@/ui/board/Board";
+import { useBoardViewport } from "@/ui/board/useViewport";
 import buttonStyles from "@/ui/controls/Button.module.css";
 import { GameActions } from "@/ui/controls/GameActions";
 import { PuzzleSettings } from "@/ui/controls/PuzzleSettings";
+import { ZoomControls } from "@/ui/controls/ZoomControls";
 import { BoardPopup } from "@/ui/dialog/BoardPopup";
 import { PauseIcon, PlayIcon } from "@/ui/icons/Icons";
 import { CONFIRM_COPY } from "./confirmCopy";
@@ -21,7 +23,7 @@ export const CANCEL_DELAY_MS = 1000;
 
 /**
  * 게임 화면 (클라이언트 전용). 상태와 동작은 App이 만든 GameController가 맡고, 이 컴포넌트는 그리기만 한다.
- * 설정 바 → 정보 줄(크기·난이도·타이머·일시정지) → 보드 → 하단 조작 바 순서 (§10.3).
+ * 설정 바 → 정보 줄(크기·난이도·타이머·일시정지) → 보드 → (확대 가능할 때) 보기 줄 → 하단 조작 바 순서 (§10.3, §8).
  * 확인·클리어·일시정지 팝업은 모두 보드 가운데 한 자리(BoardPopup)에 하나씩만 뜬다.
  */
 export function Game({ controller: c }: { controller: GameController }) {
@@ -29,6 +31,8 @@ export function Game({ controller: c }: { controller: GameController }) {
   const status = game?.status;
   const playing = status === "playing";
   const undoable = canUndo(c.snapshot) && !loading && !paused;
+  // 확대·이동 (§8): 저장하지 않고 새 퍼즐마다 맞춤 배율로 시작한다
+  const viewport = useBoardViewport(game?.puzzle.id);
   /** 클리어 팝업을 닫은 퍼즐 id. 새 퍼즐이 오면 다시 보인다 */
   const [closedId, setClosedId] = useState<string | null>(null);
   /** 다시 풀기 (§3.11). 다시 클리어하면 클리어 팝업이 다시 뜨도록 닫은 표시를 지운다 */
@@ -56,7 +60,7 @@ export function Game({ controller: c }: { controller: GameController }) {
   };
 
   return (
-    <section className={styles.game} aria-label="게임">
+    <section className={styles.game} aria-label="게임" data-zoomable={viewport.zoomable}>
       <PuzzleSettings
         size={c.shown.size}
         difficulty={c.shown.difficulty}
@@ -111,7 +115,13 @@ export function Game({ controller: c }: { controller: GameController }) {
       {game && (
         <>
           <div className={styles.boardWrap}>
-            <Board game={game} mode={settings.mode} onTapEdge={tap} disabled={loading || paused} />
+            <Board
+              game={game}
+              mode={settings.mode}
+              onTapEdge={tap}
+              disabled={loading || paused}
+              viewport={viewport}
+            />
             <GamePopup
               controller={c}
               clearClosed={closedId === game.puzzle.id}
@@ -119,6 +129,8 @@ export function Game({ controller: c }: { controller: GameController }) {
               onNewGame={newGame}
             />
           </div>
+
+          {viewport.zoomable && <ZoomControls viewport={viewport} disabled={paused} />}
 
           <GameActions
             mode={settings.mode}

@@ -10,14 +10,15 @@ import {
   DOT_RADIUS,
   LINE_WIDTH,
   edgeSegment,
-  viewBox,
 } from "./geometry";
 import type { BoardRenderProps } from "./types";
+import { FIT_VIEW, viewBoxFor } from "./viewport";
 import styles from "./Board.module.css";
 
 /**
  * SVG 보드 렌더러 (§7.1). 좌표는 보드 좌표(칸 = 1)를 viewBox로 그대로 쓰므로
  * 선 두께·숫자 크기가 셀 크기에 비례한다(§10.2, §10.3). 색은 모두 CSS 변수(Board.module.css).
+ * 확대·이동(§8)은 viewBox를 보이는 영역으로 바꿔 그린다(CSS transform과 달리 확대해도 선명하다).
  */
 export const SvgBoard = memo(function SvgBoard({
   grid,
@@ -27,11 +28,12 @@ export const SvgBoard = memo(function SvgBoard({
   status,
   hoverEdge,
   hoverKind,
+  view = FIT_VIEW,
 }: BoardRenderProps) {
   return (
     <svg
       className={styles.svg}
-      viewBox={viewBox(grid)}
+      viewBox={viewBoxFor(grid, view)}
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
