@@ -36,7 +36,10 @@ export function Game({ controller: c }: { controller: GameController }) {
 
       <div className={styles.info}>
         {loading ? (
-          <LoadingStatus key={request.kind === "loading" ? request.id : 0} onCancel={c.cancelRequest} />
+          <LoadingStatus
+            key={request.kind === "loading" ? request.id : 0}
+            onCancel={c.cancelRequest}
+          />
         ) : game ? (
           <span className={styles.kind}>
             {game.puzzle.rows}×{game.puzzle.cols} · {DIFFICULTY_LABEL[game.puzzle.difficulty]}
@@ -78,12 +81,7 @@ export function Game({ controller: c }: { controller: GameController }) {
       {game && (
         <>
           <div className={styles.boardWrap}>
-            <Board
-              game={game}
-              mode={settings.mode}
-              onTapEdge={tap}
-              disabled={loading || paused}
-            />
+            <Board game={game} mode={settings.mode} onTapEdge={tap} disabled={loading || paused} />
             {paused && (
               // 일시정지 중에는 보드를 가리고 입력을 막는다
               <div className={styles.pauseOverlay} role="dialog" aria-label="일시정지됨">
