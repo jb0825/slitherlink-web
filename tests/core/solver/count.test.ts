@@ -113,7 +113,7 @@ describe("해 개수 세기 (§6.1)", () => {
     const removed = clues.slice();
     removed[clues.findIndex((k) => k !== null)] = null;
     expect(bruteCountClues(grid, removed)).toBeGreaterThanOrEqual(2);
-  });
+  }, 30_000); // 5×5 완전 탐색: CI(커버리지 수집)에서 수 초 걸린다
 
   it("모순 샘플 → 0", () => {
     const g5 = createGrid(5);
@@ -136,7 +136,7 @@ describe("해 개수 세기 (§6.1)", () => {
     broken[i] = 0;
     expect(bruteCountClues(grid, broken)).toBe(0);
     expect(countSolutions({ grid, clues: broken })).toBe(0);
-  });
+  }, 30_000); // 5×5 완전 탐색
 
   it("10×10 샘플 해 개수 세기 시간 측정 (t2-6)", () => {
     const rows: string[] = [];
