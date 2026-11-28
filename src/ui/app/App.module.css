@@ -112,15 +112,18 @@
   white-space: nowrap;
 }
 
+/* 크기 ↔ 통계·도움말 구분선: 좌측 사이드바에서는 두 묶음이 위·아래로 떨어져 있어 쓰지 않는다 */
 .navDivider {
-  height: 1px;
-  margin: var(--space-2) 0;
-  background: var(--color-border);
+  display: none;
+}
+
+/* 통계·도움말 묶음: 사이드바 아래쪽(테마 선택 바로 위) */
+.navBottom {
+  margin-top: auto;
 }
 
 .sidebarFooter {
   display: flex;
-  margin-top: auto;
 }
 
 .whenExpanded {
@@ -211,13 +214,16 @@
   }
 
   .navDivider {
+    display: block;
+    flex: none;
     width: 1px;
     height: var(--space-5);
-    margin: 0 var(--space-1);
+    background: var(--color-border);
   }
 
-  .sidebarFooter {
+  .navBottom {
     margin-top: 0;
+    margin-left: 0;
   }
 
   .whenCollapsed {
