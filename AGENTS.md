@@ -584,3 +584,13 @@ tests/
 - "아마 유일할 것"이라는 가정으로 문제를 내보내지 않는다. 검증되지 않은 문제를 노출하는 코드 경로가 있으면 버그로 취급한다.
 - 성능 최적화는 측정 후에 한다. 단, 데이터 구조는 처음부터 30×30을 감당할 수 있게 고른다.
 - 이 문서의 결정을 바꿨다면 이 문서도 함께 수정한다.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

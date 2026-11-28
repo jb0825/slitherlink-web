@@ -48,17 +48,17 @@ t0 셋업
 
 ---
 
-## t0. 프로젝트 셋업 `⬜ 대기`
+## t0. 프로젝트 셋업 `🟨 진행 중`
 
 브랜치: `feat/t0-setup` · 선행: 없음
 
 ### t0-1. 프로젝트 정리 (Next.js, §7.1.1)
 - [x] Next.js(App Router) + React + TypeScript 프로젝트 생성 (create-next-app으로 생성됨)
 - [x] `tsconfig` strict 모드 활성화 (생성 시 기본 활성)
-- [ ] create-next-app 기본 화면·샘플 에셋(`public/*.svg`) 정리, 빈 게임 페이지로 교체
-- [ ] Tailwind 제거 (`tailwindcss`, `@tailwindcss/turbopack`, `next.config.ts`의 turbopack CSS 규칙, `globals.css`의 `@import "tailwindcss"`)
-- [ ] `next.config.ts`에 `output: "export"` 설정, 정적 export와 충돌하는 옵션(`cacheComponents` 등) 확인·정리
-- [ ] `pnpm dev`로 빈 페이지가 뜨고, `pnpm build`로 `out/`에 정적 파일이 생성됨
+- [x] create-next-app 기본 화면·샘플 에셋(`public/*.svg`) 정리, 빈 게임 페이지로 교체
+- [x] Tailwind 제거 (`tailwindcss`, `@tailwindcss/turbopack`, `next.config.ts`의 turbopack CSS 규칙, `globals.css`의 `@import "tailwindcss"`)
+- [x] `next.config.ts`에 `output: "export"` 설정, 정적 export와 충돌하는 옵션(`cacheComponents` 등) 확인·정리
+- [x] `pnpm dev`로 빈 페이지가 뜨고, `pnpm build`로 `out/`에 정적 파일이 생성됨
 
 ### t0-2. 개발 도구
 - [ ] ESLint(`eslint-config-next` 기반, 생성됨) 확인, Prettier 설정
