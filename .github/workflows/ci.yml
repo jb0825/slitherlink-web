@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # 버전은 package.json의 packageManager를 따른다
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      # 문제 묶음 검증 (AGENTS.md §5.5). t4-3에서 scripts/verify-pack.ts와 연결한다.
+      - name: Verify puzzle packs
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.['verify:pack'] ? 0 : 1)"; then
+            pnpm verify:pack
+          else
+            echo "verify:pack 스크립트가 아직 없습니다 (t4-3에서 연결)."
+          fi
+
+      - name: Build (static export)
+        run: pnpm build

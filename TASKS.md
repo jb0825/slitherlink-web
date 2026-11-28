@@ -75,8 +75,8 @@ t0 셋업
 - [x] 난이도 타입 `easy | hard` 정의
 
 ### t0-5. CI
-- [ ] lint / typecheck / test / build를 실행하는 CI 워크플로 추가 (pnpm 사용)
-- [ ] 문제 묶음 검증 단계 자리 마련 (t4-3에서 연결)
+- [x] lint / typecheck / test / build를 실행하는 CI 워크플로 추가 (pnpm 사용)
+- [x] 문제 묶음 검증 단계 자리 마련 (t4-3에서 연결)
 
 **머지 조건**
 - [ ] 새로 clone한 저장소에서 `pnpm install && pnpm test && pnpm build` 성공
