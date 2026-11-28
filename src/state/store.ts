@@ -11,6 +11,7 @@
 
 import {
   DEFAULT_SETTINGS,
+  applyStats,
   createGame,
   elapsedAt,
   pauseTimer as pauseTimerOf,
@@ -26,6 +27,7 @@ import {
   parseSettings,
 } from "./game";
 import { STORAGE_KEYS, purgeOtherVersions, readJSON, writeJSON } from "./storage";
+import { emptyStats, parseStats, type Stats } from "@/core/stats";
 import type { Difficulty, Puzzle } from "@/core/types";
 
 /** 변 상태 변경 저장 디바운스 (§11.3) */
@@ -37,9 +39,15 @@ export interface StoreSnapshot {
   /** 현재 퍼즐. 첫 퍼즐을 불러오기 전에는 null */
   readonly game: GameState | null;
   readonly settings: Settings;
+  /** 플레이·클리어 횟수 (§12) */
+  readonly stats: Stats;
 }
 
-const SERVER_SNAPSHOT: StoreSnapshot = { game: null, settings: DEFAULT_SETTINGS };
+const SERVER_SNAPSHOT: StoreSnapshot = {
+  game: null,
+  settings: DEFAULT_SETTINGS,
+  stats: emptyStats(),
+};
 
 let snapshot: StoreSnapshot = SERVER_SNAPSHOT;
 const listeners = new Set<() => void>();
@@ -103,6 +111,10 @@ function scheduleSave(): void {
   }, EDGE_SAVE_DEBOUNCE_MS);
 }
 
+function saveStatsNow(): void {
+  writeJSON(STORAGE_KEYS.stats, snapshot.stats);
+}
+
 function saveSettingsNow(): void {
   writeJSON(STORAGE_KEYS.settings, snapshot.settings);
 }
@@ -154,12 +166,25 @@ export function startPuzzle(puzzle: Puzzle, now = Date.now()): void {
   saveCurrentNow(now);
 }
 
-/** 변 탭 (§3.1). 현재 입력 모드를 쓴다. `playing`일 때만 동작 */
+/**
+ * 변 탭 (§3.1). 현재 입력 모드를 쓴다. `playing`일 때만 동작.
+ * 통계(§12.2)도 여기서 반영한다: 첫 입력이면 플레이 +1, 클리어면 클리어 +1.
+ */
 export function tap(edge: number, now = Date.now()): void {
-  if (!updateGame((g) => tapEdge(g, edge, snapshot.settings.mode, now))) return;
-  // 이 탭으로 클리어됐으면 즉시, 아니면 디바운스 저장
-  if (snapshot.game?.status === "playing") scheduleSave();
-  else saveCurrentNow(now);
+  const game = snapshot.game;
+  if (!game) return;
+  const tapped = tapEdge(game, edge, snapshot.settings.mode, now);
+  if (tapped === game) return;
+  const counted = applyStats(tapped, snapshot.stats);
+  setSnapshot({ ...snapshot, game: counted.game, stats: counted.stats });
+  // 통계가 바뀌었으면 플래그를 담은 현재 퍼즐과 통계를 같은 시점에 즉시 저장한다(중복 집계 방지).
+  // 클리어도 즉시, 그 밖의 입력은 디바운스 저장
+  if (counted.changed || counted.game.status !== "playing") {
+    saveCurrentNow(now);
+    if (counted.changed) saveStatsNow();
+  } else {
+    scheduleSave();
+  }
 }
 
 /** 정답 확인 (§3.5) */
@@ -220,13 +245,14 @@ export function initGame(provide: PuzzleProvider): Promise<InitResult> {
   initPromise ??= (async () => {
     purgeOtherVersions();
     const settings = readJSON(STORAGE_KEYS.settings, parseSettings) ?? snapshot.settings;
+    const stats = readJSON(STORAGE_KEYS.stats, parseStats) ?? snapshot.stats;
     const saved = readJSON(STORAGE_KEYS.current, parseSavedGame);
     if (saved) {
       const now = Date.now();
-      setSnapshot({ settings, game: resumeTimerOf(saved, now) });
+      setSnapshot({ settings, stats, game: resumeTimerOf(saved, now) });
       return "restored";
     }
-    setSnapshot({ ...snapshot, settings });
+    setSnapshot({ ...snapshot, settings, stats });
     try {
       startPuzzle(await provide(settings.size, settings.difficulty));
     } catch (err) {

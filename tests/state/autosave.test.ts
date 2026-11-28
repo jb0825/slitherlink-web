@@ -40,6 +40,7 @@ describe("저장 시점 (§11.3)", () => {
 
   it("변 상태 변경은 300ms 디바운스 — 연속 입력은 마지막에 한 번", () => {
     store.startPuzzle(makePuzzle());
+    store.tap(3); // 첫 입력은 통계(§12.2)와 함께 즉시 저장된다
     const spy = vi.spyOn(mem, "setItem");
     store.tap(0);
     vi.advanceTimersByTime(200);
@@ -51,6 +52,17 @@ describe("저장 시점 (§11.3)", () => {
     const g = savedGame()!;
     expect(g.edges[0]).toBe(1);
     expect(g.edges[1]).toBe(1);
+  });
+
+  it("첫 입력: 플래그를 담은 현재 퍼즐과 통계를 같은 시점에 즉시 저장 (§12.2)", () => {
+    store.startPuzzle(makePuzzle());
+    const spy = vi.spyOn(mem, "setItem");
+    store.tap(0);
+    expect(spy.mock.calls.map((c) => c[0])).toEqual([STORAGE_KEYS.current, STORAGE_KEYS.stats]);
+    expect(savedGame()?.playCounted).toBe(true);
+    expect(JSON.parse(mem.getItem(STORAGE_KEYS.stats)!)).toEqual({
+      bySize: { "5": { easy: { played: 1, cleared: 0 } } },
+    });
   });
 
   it("클리어 직후 즉시 저장", () => {
