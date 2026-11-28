@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Difficulty, PuzzleStatus } from "@/core/types";
 import { DIFFICULTY_LABEL, formatElapsed } from "./format";
 import { nextPuzzleKind, type PuzzleKind } from "./nextPuzzle";
+import buttonStyles from "@/ui/controls/Button.module.css";
 import styles from "./Game.module.css";
 
 /**
@@ -54,7 +55,7 @@ export function EndPanel({
         {status === "cleared" && hasNext && (
           <button
             type="button"
-            className={`${styles.button} ${styles.primary}`}
+            className={`${buttonStyles.button} ${buttonStyles.primary}`}
             disabled={busy}
             onClick={() => onStart(next.size, next.difficulty)}
           >
@@ -63,7 +64,7 @@ export function EndPanel({
         )}
         <button
           type="button"
-          className={`${styles.button} ${status === "cleared" && hasNext ? "" : styles.primary}`}
+          className={`${buttonStyles.button} ${status === "cleared" && hasNext ? "" : buttonStyles.primary}`}
           disabled={busy}
           onClick={() => onStart(kind.size, kind.difficulty)}
         >

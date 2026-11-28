@@ -5,7 +5,7 @@ import { THEME_INIT_SCRIPT } from "@/ui/theme/theme";
 import { ThemeSync } from "@/ui/theme/ThemeSync";
 
 export const metadata: Metadata = {
-  title: "슬리더 링크",
+  title: "Slitherlink",
   description: "유일해가 보장된 슬리더 링크 퍼즐",
 };
 

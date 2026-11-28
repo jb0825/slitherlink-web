@@ -31,12 +31,26 @@
   /* 대화상자 최대 폭 */
   --size-dialog: 400px;
 
+  /* 아이콘 (버튼·내비게이션 안의 SVG 아이콘 한 변) */
+  --size-icon: 20px;
+
+  /* 좌측 사이드바 폭: 펼침 / 접힘(아이콘만, 터치 크기 + 좌우 여백) */
+  --size-sidebar: 220px;
+  --size-sidebar-collapsed: calc(var(--size-touch) + 2 * var(--space-3));
+
+  /* 그림자 (모바일에서 펼친 사이드바가 본문 위에 뜰 때) */
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.18);
+
+  /* 모션: 토글·사이드바 전환 (prefers-reduced-motion이면 0) */
+  --motion-fast: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
   /*
    * 게임 보드 한 변 (§10.3): 가로·세로 중 짧은 쪽에 맞춘 정사각형.
-   * 세로는 화면 높이에서 보드 위아래 UI(제목·설정·조작 바) 몫을 뺀다. 너무 작아지지 않게 최소값을 둔다.
+   * 세로는 화면 높이에서 보드 위아래 UI(설정 바·정보 줄·조작 바·여백) 몫을 뺀다. 너무 작아지지 않게 최소값을 둔다.
    * 100%는 사용하는 요소(보드)의 부모 폭 기준으로 계산된다.
    */
-  --size-board-reserve: 360px;
+  --size-board-reserve: 300px;
   --size-board-min: 280px;
   --size-board-max: 720px;
   --size-board: min(
@@ -59,7 +73,7 @@
   --color-dot: #44403c;
   --color-line: #1e293b;
   --color-cross: #a8a29e;
-  --color-clue-satisfied: #15803d;
+  --color-clue-satisfied: #5b6472;
   --color-clue-error: #b91c1c;
   --color-accent: #2563eb;
   --color-on-accent: #ffffff;
@@ -79,11 +93,17 @@
   --color-dot: #a8a29e;
   --color-line: #e7e5e4;
   --color-cross: #78716c;
-  --color-clue-satisfied: #4ade80;
+  --color-clue-satisfied: #7c8798;
   --color-clue-error: #f87171;
   --color-accent: #60a5fa;
   --color-on-accent: #0c0a09;
   --color-hover: #1e40af;
   --color-solution: #fb923c;
   --color-backdrop: rgb(0 0 0 / 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+  }
 }
