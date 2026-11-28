@@ -263,9 +263,9 @@ t0 셋업
 - [x] 텍스트·숫자·충족·초과 색 대비 4.5:1 이상 확인
 
 ### t5-3. 테마 설정 (§9)
-- [ ] `light | dark | system` 선택, 기본값 `system`
-- [ ] `system`일 때 OS 설정 변경 실시간 반영
-- [ ] 선택값 저장 (storage 모듈 전이라면 임시 구현 후 t6에서 교체)
+- [x] `light | dark | system` 선택, 기본값 `system`
+- [x] `system`일 때 OS 설정 변경 실시간 반영
+- [x] 선택값 저장 (storage 모듈 전이라면 임시 구현 후 t6에서 교체)
 
 ### t5-4. 첫 로드 깜빡임 방지 (§9)
 - [ ] `src/app/layout.tsx` `<head>` 인라인 스크립트로 렌더 전 `data-theme` 지정
