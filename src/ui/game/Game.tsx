@@ -83,7 +83,7 @@ export function Game({ controller: c }: { controller: GameController }) {
           <div className={styles.boardWrap}>
             <Board game={game} mode={settings.mode} onTapEdge={tap} disabled={loading || paused} />
             {paused && (
-              // 일시정지 중에는 보드를 가리고 입력을 막는다
+              // 일시정지 중에는 보드를 반투명 레이어로 덮고 입력을 막는다
               <div className={styles.pauseOverlay} role="dialog" aria-label="일시정지됨">
                 <p className={styles.pauseTitle}>일시정지</p>
                 <button

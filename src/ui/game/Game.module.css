@@ -80,9 +80,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  /* 보드를 완전히 가리지 않고 반투명하게 덮는다 */
+  background: var(--color-overlay);
 }
 
 .pauseTitle {
