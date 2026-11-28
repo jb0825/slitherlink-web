@@ -3,18 +3,11 @@ import { toggleSidebar } from "@/ui/app/App";
 import { nextThemePreference } from "@/ui/controls/ThemeSelect";
 import { shouldRunTimer } from "@/ui/game/useGameController";
 
-describe("사이드바 접기/펼치기", () => {
-  it("데스크톱: 기본(펼침) → 접힘 → 펼침", () => {
-    expect(toggleSidebar("auto", false)).toBe("collapsed");
-    expect(toggleSidebar("collapsed", false)).toBe("expanded");
-    expect(toggleSidebar("expanded", false)).toBe("collapsed");
-  });
-
-  it("모바일: 기본(접힘) → 펼침 → 기본으로 닫힘", () => {
-    expect(toggleSidebar("auto", true)).toBe("expanded");
-    expect(toggleSidebar("expanded", true)).toBe("auto");
-    // 데스크톱에서 접은 채 좁아진 경우
-    expect(toggleSidebar("collapsed", true)).toBe("expanded");
+describe("사이드바 접기/펼치기 (768px 이상, 모바일은 상단 바라 없음)", () => {
+  it("기본(펼침) → 접힘 → 펼침 → 접힘", () => {
+    expect(toggleSidebar("auto")).toBe("collapsed");
+    expect(toggleSidebar("collapsed")).toBe("expanded");
+    expect(toggleSidebar("expanded")).toBe("collapsed");
   });
 });
 
