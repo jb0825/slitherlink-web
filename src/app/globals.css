@@ -1,4 +1,4 @@
-/* 전역 기본 스타일. 디자인 토큰은 t5에서 src/ui/theme/tokens.css로 추가한다. */
+/* 전역 기본 스타일. 디자인 토큰은 src/ui/theme/tokens.css (layout.tsx에서 먼저 import). */
 
 *,
 *::before,
@@ -13,6 +13,10 @@ body {
 }
 
 body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-md);
+  line-height: 1.5;
   font-family:
     system-ui,
     -apple-system,

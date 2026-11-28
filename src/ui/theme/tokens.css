@@ -1,0 +1,75 @@
+/*
+ * 디자인 토큰 (AGENTS.md §9.1, §10).
+ * 크기 값(px)은 이 파일에서만 정의한다. 다른 CSS는 var(--…)로만 참조한다.
+ * 검사: scripts/check-css-scale.ts (pnpm lint에 포함)
+ */
+
+:root {
+  /* 간격 스케일 (§10.1, 4px 기준) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* 글자 크기 스케일 (§10.2) */
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-xl: 28px;
+
+  /* 모서리 반경 (§10.3) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* 터치 판정 최소 크기 (§3.2) */
+  --size-touch: 44px;
+
+  /* 대화상자 최대 폭 */
+  --size-dialog: 400px;
+}
+
+/* 라이트 테마 (기본값: data-theme이 아직 없을 때도 적용) */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f5f5f4;
+  --color-surface: #ffffff;
+  --color-border: #d6d3d1;
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-dot: #44403c;
+  --color-line: #1e293b;
+  --color-cross: #a8a29e;
+  --color-clue-satisfied: #15803d;
+  --color-clue-error: #b91c1c;
+  --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
+  --color-hover: #93c5fd;
+  --color-solution: #c2410c;
+  --color-backdrop: rgb(0 0 0 / 0.45);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0c0a09;
+  --color-surface: #1c1917;
+  --color-border: #44403c;
+  --color-text: #f5f5f4;
+  --color-text-muted: #a8a29e;
+  --color-dot: #a8a29e;
+  --color-line: #e7e5e4;
+  --color-cross: #78716c;
+  --color-clue-satisfied: #4ade80;
+  --color-clue-error: #f87171;
+  --color-accent: #60a5fa;
+  --color-on-accent: #0c0a09;
+  --color-hover: #1e40af;
+  --color-solution: #fb923c;
+  --color-backdrop: rgb(0 0 0 / 0.65);
+}

@@ -247,16 +247,16 @@ t0 셋업
 
 ---
 
-## t5. 디자인 시스템·테마 `⬜ 대기`
+## t5. 디자인 시스템·테마 `🟨 진행 중`
 
 브랜치: `feat/t5-theme` · 선행: t0 (t1과 병렬 가능하나 순서상 t1 다음 권장)
 
 ### t5-1. 크기 토큰 (§10)
-- [ ] 간격 `--space-1`~`--space-7`
-- [ ] 글자 크기 `--font-xs`~`--font-xl`
-- [ ] 모서리 `--radius-sm`, `--radius-md`
-- [ ] 토큰은 `src/ui/theme/tokens.css`에 정의하고 `src/app/layout.tsx`에서 전역 import
-- [ ] 스케일 밖 px 값을 막는 lint 규칙(stylelint 등) 또는 검사 스크립트 (`*.css`, `*.module.css` 대상)
+- [x] 간격 `--space-1`~`--space-7`
+- [x] 글자 크기 `--font-xs`~`--font-xl`
+- [x] 모서리 `--radius-sm`, `--radius-md`
+- [x] 토큰은 `src/ui/theme/tokens.css`에 정의하고 `src/app/layout.tsx`에서 전역 import
+- [x] 스케일 밖 px 값을 막는 lint 규칙(stylelint 등) 또는 검사 스크립트 (`*.css`, `*.module.css` 대상)
 
 ### t5-2. 색상 토큰 (§9.1)
 - [ ] 라이트/다크 두 벌의 색상 토큰 정의 (`--color-solution` 포함)
