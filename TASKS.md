@@ -71,8 +71,8 @@ t0 셋업
 - [x] `core/`가 DOM·React를 import하지 못하도록 ESLint 규칙 추가
 
 ### t0-4. 크기 설정 (§8)
-- [ ] `SIZES` 설정 파일 작성 (5·7·10 활성, 12·15·30 비활성)
-- [ ] 난이도 타입 `easy | hard` 정의
+- [x] `SIZES` 설정 파일 작성 (5·7·10 활성, 12·15·30 비활성)
+- [x] 난이도 타입 `easy | hard` 정의
 
 ### t0-5. CI
 - [ ] lint / typecheck / test / build를 실행하는 CI 워크플로 추가 (pnpm 사용)
