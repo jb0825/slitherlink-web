@@ -294,10 +294,10 @@ t0 셋업
 - [x] 키에 스키마 버전 `v1`, 버전 불일치 데이터는 버림
 
 ### t6-2. 게임 상태 store (§11.2)
-- [ ] `src/state/store.ts` — 현재 퍼즐 전체, 변 상태, 경과 시간, 상태(`playing/cleared/revealed`)
-- [ ] `playCounted`, `clearCounted` 플래그 (§12.2)
-- [ ] 마지막 크기·난이도, 입력 모드 설정
-- [ ] 변 상태 변경 액션(그리기/지우기)은 `playing`일 때만 동작
+- [x] `src/state/store.ts` — 현재 퍼즐 전체, 변 상태, 경과 시간, 상태(`playing/cleared/revealed`)
+- [x] `playCounted`, `clearCounted` 플래그 (§12.2)
+- [x] 마지막 크기·난이도, 입력 모드 설정
+- [x] 변 상태 변경 액션(그리기/지우기)은 `playing`일 때만 동작
 
 ### t6-3. 저장 시점 (§11.3)
 - [ ] 변 상태 변경 시 300ms 디바운스 저장
