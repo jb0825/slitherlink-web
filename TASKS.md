@@ -67,8 +67,8 @@ t0 셋업
 - [x] `package.json`에 `lint`, `typecheck`(`tsc --noEmit`), `test`, `build` 스크립트 추가
 
 ### t0-3. 디렉터리 구조 (§7.2)
-- [ ] `src/core`, `src/worker`, `src/ui`, `src/state`, `scripts`, `public/packs`, `tests` 생성 (`src/app`은 Next.js 라우트 전용)
-- [ ] `core/`가 DOM·React를 import하지 못하도록 ESLint 규칙 추가
+- [x] `src/core`, `src/worker`, `src/ui`, `src/state`, `scripts`, `public/packs`, `tests` 생성 (`src/app`은 Next.js 라우트 전용)
+- [x] `core/`가 DOM·React를 import하지 못하도록 ESLint 규칙 추가
 
 ### t0-4. 크기 설정 (§8)
 - [ ] `SIZES` 설정 파일 작성 (5·7·10 활성, 12·15·30 비활성)
