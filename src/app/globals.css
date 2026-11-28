@@ -17,12 +17,13 @@ body {
   color: var(--color-text);
   font-size: var(--font-md);
   line-height: 1.5;
+  /* Noto Sans KR (layout.tsx의 next/font), 받기 전·실패 시 시스템 글꼴 */
   font-family:
+    var(--font-sans),
     system-ui,
     -apple-system,
     "Segoe UI",
     Roboto,
     "Apple SD Gothic Neo",
-    "Noto Sans KR",
     sans-serif;
 }

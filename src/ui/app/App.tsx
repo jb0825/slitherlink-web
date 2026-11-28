@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ConfirmDialog } from "@/ui/dialog/ConfirmDialog";
 import { CONFIRM_COPY } from "@/ui/game/confirmCopy";
 import { Game } from "@/ui/game/Game";
@@ -36,6 +36,18 @@ export function App() {
   const [sidebar, setSidebar] = useState<SidebarState>("auto");
   const c = useGameController({ active: view === "game" });
 
+  // 첫 퍼즐을 복원·준비하기 전에는 전환 애니메이션을 끈다. 기본값 → 저장된 값으로 바뀌는 첫 화면이
+  // 미끄러지지 않게 하고, 그다음 프레임부터 켠다.
+  const [ready, setReady] = useState(false);
+  const initPending = c.init.kind === "pending";
+  useEffect(() => {
+    if (initPending) return;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => setReady(true));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [initPending]);
+
   // 모바일에서는 메뉴를 고르면 펼친 사이드바를 닫는다
   const closeOnMobile = () => {
     if (isMobile()) setSidebar("auto");
@@ -44,7 +56,11 @@ export function App() {
   const copy = CONFIRM_COPY[c.confirm?.kind ?? "reveal"];
 
   return (
-    <div className={styles.app} data-sidebar={sidebar === "auto" ? undefined : sidebar}>
+    <div
+      className={styles.app}
+      data-sidebar={sidebar === "auto" ? undefined : sidebar}
+      data-ready={ready || undefined}
+    >
       <Sidebar
         view={view}
         activeSize={c.game || c.loading ? c.shown.size : null}

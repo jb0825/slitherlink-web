@@ -10,6 +10,11 @@
   min-height: 100svh;
 }
 
+/* 첫 화면(저장된 퍼즐·테마 반영 전)에는 전환 애니메이션을 쓰지 않는다 (App.tsx data-ready) */
+.app:not([data-ready]) * {
+  transition: none;
+}
+
 .sidebar {
   position: sticky;
   top: 0;

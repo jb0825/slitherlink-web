@@ -494,7 +494,7 @@ tests/
 | 높이 | 버튼·분할 토글·내비게이션 항목 모두 `--size-touch`(44px) |
 | 모서리 | 버튼·분할 토글·패널 `--radius-md`, 그 안의 선택 표시 `--radius-sm` |
 | 글자 | 컨트롤 글자 `--font-sm` 600. 정보 줄 보조 글자 `--font-sm`, 타이머·화면 제목 `--font-lg` |
-| 여백 | 버튼 좌우 `--space-4`, 아이콘↔글자 `--space-2`, 같은 줄 안 요소 사이 `--space-2`, 줄 사이 `--space-4` |
+| 여백 | 버튼 좌우 `--space-4`, 분할 토글 선택지 좌우 `--space-3`(좁으면 `compact`로 `--space-2`), 아이콘↔글자 `--space-2`, 같은 줄 안 요소 사이 `--space-2`, 줄 사이 `--space-4` |
 | 아이콘 | `src/ui/icons/Icons.tsx`의 인라인 SVG, 크기 `--size-icon`(20px), 색 `currentColor`. 아이콘만 있는 버튼은 `aria-label` 필수 |
 | 버튼 종류 | 기본 / 주 동작(`primary`, accent) / 위험(`danger`, clue-error) / 보조(`ghost`, 테두리 없음) — `src/ui/controls/Button.module.css` |
 | 분할 토글 | `Segmented` 하나만 쓴다(입력 모드·난이도·테마). 선택 표시는 한 요소가 `--motion-fast`로 미끄러진다 |
