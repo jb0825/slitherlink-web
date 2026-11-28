@@ -2,20 +2,37 @@
 
 import type { Difficulty } from "./types";
 
+/**
+ * 문제 공급 방식 (§5.5). 앱은 "묶음 → 소진 시 런타임 생성" 순서로 공급한다.
+ * - pack: public/packs/의 사전 생성 묶음에서 아직 내지 않은 문제를 꺼낸다
+ * - runtime: Worker에서 새로 생성한다
+ * 둘 다 true면 묶음을 먼저 쓰고 소진되면 생성한다. runtime이 false인데 묶음이 소진되면
+ * 그 크기·난이도의 출제 이력을 비우고 묶음을 처음부터 다시 쓴다.
+ */
+export interface PuzzleSourceConfig {
+  readonly pack: boolean;
+  readonly runtime: boolean;
+}
+
 export interface SizeConfig {
   /** 한 변의 칸 수 (N×N) */
   readonly n: number;
   /** 사용자에게 노출 여부. 1차는 5·7·10만 활성 */
   readonly enabled: boolean;
+  /** 문제 공급 방식 */
+  readonly source: PuzzleSourceConfig;
 }
 
+const PACK_THEN_RUNTIME: PuzzleSourceConfig = { pack: true, runtime: true };
+
 export const SIZES: readonly SizeConfig[] = [
-  { n: 5, enabled: true },
-  { n: 7, enabled: true },
-  { n: 10, enabled: true },
-  { n: 12, enabled: false },
-  { n: 15, enabled: false },
-  { n: 30, enabled: false },
+  { n: 5, enabled: true, source: PACK_THEN_RUNTIME },
+  { n: 7, enabled: true, source: PACK_THEN_RUNTIME },
+  { n: 10, enabled: true, source: PACK_THEN_RUNTIME },
+  { n: 12, enabled: false, source: PACK_THEN_RUNTIME },
+  { n: 15, enabled: false, source: PACK_THEN_RUNTIME },
+  // 30×30은 런타임 생성이 느려 묶음만 쓴다 (§5.4)
+  { n: 30, enabled: false, source: { pack: true, runtime: false } },
 ];
 
 export const DIFFICULTIES: readonly Difficulty[] = ["easy", "hard"];
@@ -30,6 +47,11 @@ export function enabledSizes(): number[] {
 
 export function isEnabledSize(n: number): boolean {
   return SIZES.some((s) => s.n === n && s.enabled);
+}
+
+/** 크기별 문제 공급 방식. 목록에 없는 크기는 런타임 생성만 */
+export function puzzleSource(n: number): PuzzleSourceConfig {
+  return SIZES.find((s) => s.n === n)?.source ?? { pack: false, runtime: true };
 }
 
 export function isDifficulty(value: unknown): value is Difficulty {

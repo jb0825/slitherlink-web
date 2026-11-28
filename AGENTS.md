@@ -233,12 +233,24 @@ enum EdgeState { Empty = 0, Line = 1, Cross = 2 }
 - 5×5, 7×7, 10×10: 런타임 생성 목표 시간 1초 이내(일반적인 모바일 기준).
 - 12×12, 15×15: 수 초가 걸릴 수 있으므로 생성 중 로딩 표시와 취소 버튼을 둔다.
 - 30×30: 런타임 생성은 느릴 수 있다. **미리 생성한 문제 묶음 사용을 기본**으로 한다.
+- 메인 스레드는 `src/worker/client.ts`의 Promise 래퍼(`generate(size, difficulty, seed, { signal })`)로만 Worker를 쓴다.
+  생성은 Worker 안에서 동기로 돌아 도중에 메시지를 받을 수 없으므로, **취소는 실행 중인 Worker를 `terminate()`하고
+  다음 요청 때 새 Worker를 만드는 방식**으로 한다(취소 메시지는 두지 않는다, t4-1). 요청은 한 번에 하나씩 보낸다.
 
 ### 5.5 문제 묶음(사전 생성)
 
 - `scripts/generate-pack.ts`: Node에서 크기·난이도·개수·시작 시드를 받아 JSON 묶음을 만든다.
 - `scripts/verify-pack.ts`: 묶음 안의 모든 문제를 솔버로 재검증한다. 하나라도 실패하면 종료 코드 1.
 - 앱은 "묶음에 있는 문제 → 소진 시 런타임 생성" 순서로 문제를 공급한다(크기별로 조정 가능하게 설정값으로 둔다).
+  - 설정: `SIZES`의 `source: { pack, runtime }` (§8). `runtime: false`인 크기는 묶음이 소진되면 출제 이력을 비우고 묶음을 다시 쓴다.
+  - 공급 모듈: `src/state/supply.ts`. 묶음에서는 아직 내지 않은 문제를 무작위로 고른다.
+  - 출제 이력(`slitherlink:v1:served`, §11.2)에는 묶음 문제 id만 넣는다(묶음 크기로 용량이 묶임). 런타임 생성은 2^32 범위
+    무작위 시드라 이력에 넣지 않고, 묶음·이력에 있는 시드가 나오면 다시 뽑는다.
+- 파일: `public/packs/<N>-<difficulty>.json` (예: `10-hard.json`), 형식 `{ formatVersion: 1, size, difficulty, generatorVersion, puzzles: Puzzle[] }`.
+  형식·검증 로직은 `src/core/pack.ts`.
+- 앱에 싣는 묶음 목록·개수·시작 시드는 `scripts/pack-plan.ts`에 두고 `pnpm gen:pack --all`로 다시 만든다.
+  **같은 시드는 난이도와 무관하게 같은 루프에서 출발하므로, 난이도마다 시드 범위를 겹치지 않게 둔다**(쉬움 1~, 어려움 1000001~).
+- `verify-pack`은 문제별 검증(§5.2-4와 같은 조건) 외에 묶음 안 id·힌트·정답 루프 중복, 같은 크기 다른 묶음과의 정답 루프 중복도 실패로 본다.
 
 ---
 
@@ -296,6 +308,8 @@ enum EdgeState { Empty = 0, Line = 1, Cross = 2 }
   localStorage·`window` 접근은 `useEffect` 또는 클라이언트 전용 코드 안에서만 한다(하이드레이션 불일치 방지).
 - **Web Worker**: `new Worker(new URL("../worker/generator.worker.ts", import.meta.url), { type: "module" })` 형태로 만든다.
   Worker 생성은 클라이언트에서만 실행한다.
+  Turbopack은 Worker를 별도 청크(`turbopack-worker-*.js`)로 묶고, 원본 `.ts`도 `static/media/`에 복사한다.
+  이 사본이 `out/`에 남아 `tsc`에 잡히지 않도록 `tsconfig.json`의 `exclude`에 `out`을 둔다(t4-1).
 - **스타일**: Tailwind는 쓰지 않는다(임의 값 클래스가 §10 스케일 규칙과 충돌). 전역 토큰은 `src/ui/theme/tokens.css`,
   컴포넌트 스타일은 CSS Modules(`*.module.css`)로 작성한다. create-next-app이 넣은 Tailwind 설정은 t0에서 제거한다.
 - **Node 스크립트**: `scripts/*.ts`는 `tsx`로 실행한다(`pnpm tsx scripts/generate-pack.ts ...`).
@@ -312,10 +326,13 @@ src/
     rules.ts       # 정답 판정, 힌트 상태(기본/충족/초과)
     stats.ts       # 플레이·클리어 횟수 집계
     rng.ts         # 시드 난수
+    pack.ts        # 문제 묶음 형식·재검증 (§5.5)
     generator/     # 루프 생성, 힌트 제거
     solver/        # 해 개수 세기, 논리 기법
   worker/
     generator.worker.ts
+    protocol.ts    # 요청/응답 메시지, Worker 메시지 처리(순수 함수)
+    client.ts      # 메인 스레드 Promise 래퍼, 취소
   ui/
     board/         # SVG 보드, 판정 영역 계산, 입력 처리
     controls/      # 모드 토글, 크기·난이도 선택, 테마 선택, 정답 확인·초기화 버튼
@@ -326,9 +343,11 @@ src/
     game.ts        # 게임 상태 전이·직렬화 순수 함수 (탭, 정답 확인, 초기화, 타이머, 저장 형식 검증)
     store.ts       # 게임 상태 store (현재 퍼즐, 변 상태, 모드, 타이머), 저장 시점, 복원
     storage.ts     # localStorage 래퍼 (§11.1)
+    supply.ts      # 문제 공급: 묶음 → 소진 시 Worker 생성, 출제 이력 (§5.5)
 scripts/
   generate-pack.ts
   verify-pack.ts
+  pack-plan.ts     # 앱에 싣는 묶음 목록 (§5.5)
 public/
   packs/           # 사전 생성 문제 JSON
 tests/
@@ -346,14 +365,15 @@ tests/
 - 크기를 하드코딩하지 않는다. 지원 크기 목록은 설정 파일 한 곳(`src/core/config.ts`)에서 관리한다.
   ```ts
   export const SIZES = [
-    { n: 5,  enabled: true },
-    { n: 7,  enabled: true },
-    { n: 10, enabled: true },
-    { n: 12, enabled: false },
-    { n: 15, enabled: false },
-    { n: 30, enabled: false },
+    { n: 5,  enabled: true,  source: { pack: true, runtime: true } },
+    { n: 7,  enabled: true,  source: { pack: true, runtime: true } },
+    { n: 10, enabled: true,  source: { pack: true, runtime: true } },
+    { n: 12, enabled: false, source: { pack: true, runtime: true } },
+    { n: 15, enabled: false, source: { pack: true, runtime: true } },
+    { n: 30, enabled: false, source: { pack: true, runtime: false } },
   ];
   ```
+  `source`는 문제 공급 방식(§5.5, t4-5에서 추가).
 - 보드 셀 크기는 화면 크기와 N으로 계산한다. 셀 크기가 판정 최소 크기(§3.2)보다 작아지면:
   - 핀치 줌 / 휠 줌, 드래그(두 손가락 또는 빈 공간 드래그)로 이동
   - 탭과 드래그 구분: 이동 거리가 임계값(예: 8px) 이하일 때만 탭으로 처리
@@ -466,6 +486,7 @@ tests/
 | `slitherlink:v1:settings` | 마지막으로 선택한 크기·난이도, 입력 모드 |
 | `slitherlink:v1:theme` | 테마 설정(§9) |
 | `slitherlink:v1:stats` | 통계(§12) |
+| `slitherlink:v1:served` | 출제 이력: 크기·난이도별로 이미 낸 묶음 문제 id 목록 (§5.5, t4-5에서 추가) |
 
 - 퍼즐 id만이 아니라 **퍼즐 전체(힌트·정답 포함)를 저장한다.** 런타임 생성 퍼즐은 다시 만들 수 없기 때문이다.
 - 변 상태는 0/1/2 문자열로 직렬화한다(가로 변 → 세로 변 순서, §4.1).

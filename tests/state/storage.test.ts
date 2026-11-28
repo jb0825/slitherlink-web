@@ -22,6 +22,7 @@ describe("storage 키", () => {
       settings: "slitherlink:v1:settings",
       theme: "slitherlink:v1:theme",
       stats: "slitherlink:v1:stats",
+      served: "slitherlink:v1:served",
     });
   });
 });
