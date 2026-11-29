@@ -778,9 +778,10 @@ main (UI 수정까지 머지)
 - [ ] 결정: 호스팅 (기본안: Vercel 또는 GitHub Pages. 정적 export(`out/`)라 둘 다 가능)
 - [ ] `main` 머지 시 자동 배포, PR마다 미리보기 배포(호스팅이 지원하면)
 - [ ] GitHub Pages라면 하위 경로(`basePath`)·`packs` 경로 확인
+- [ ] 빌드 환경 변수 `NEXT_PUBLIC_SITE_URL`에 배포 주소 설정(canonical·og:url·sitemap·robots·llms.txt, AGENTS.md §7.3)
 
 ### t19-2. 메타·아이콘
-- [ ] 파비콘, 앱 아이콘, `<title>`·description, OG 이미지
+- [ ] 파비콘, 앱 아이콘 (`<title>`·description·OG 이미지는 SEO 작업에서 완료, §7.3)
 - [ ] `theme-color`를 라이트/다크에 맞게
 
 ### t19-3. 오프라인(PWA)
@@ -794,6 +795,20 @@ main (UI 수정까지 머지)
 
 **머지 조건**
 - [ ] 배포 주소를 TASKS.md "저장소" 항목에 기록, 모바일에서 홈 화면 추가 후 오프라인 플레이 확인
+
+---
+
+## SEO·AI 검색 최적화 `✅ 완료`
+
+브랜치: `chore/seo` · 명세: AGENTS.md §7.3
+
+- [x] 메타데이터: 제목·설명·키워드, canonical, Open Graph·Twitter 카드, robots (`src/seo/site.ts` 한 곳에서 관리)
+- [x] 구조화 데이터(JSON-LD): `WebSite`, `WebApplication`/`VideoGame`, `FAQPage`
+- [x] `robots.txt`(AI 크롤러·국내 검색 엔진 명시 허용), `sitemap.xml`, `llms.txt`, 공유 이미지 `og.png` — 모두 정적 export로 생성
+- [x] JS를 끈 환경용 `<noscript>` 소개·규칙·FAQ, 사이드바 제목을 문서의 `h1`로
+- [x] `tests/seo/site.test.ts`: 주소 정규화, JSON-LD 구성·이스케이프, llms.txt 형식
+- [x] 정적 빌드(`out/`)에서 산출물·메타 태그 확인, 데스크톱·375×812 레이아웃 변화 없음
+- 남은 일: 배포 주소 `NEXT_PUBLIC_SITE_URL` 설정과 Search Console·네이버 서치어드바이저 등록은 t19에서
 
 ---
 

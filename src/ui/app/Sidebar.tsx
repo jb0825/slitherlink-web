@@ -37,10 +37,11 @@ export function Sidebar({
   return (
     <nav className={styles.sidebar} aria-label="메뉴">
       <div className={styles.brand}>
-        <span className={styles.brandName}>
+        {/* 페이지 제목 (문서의 유일한 h1). 아이콘만 보이는 화면에서도 이름은 읽힌다 */}
+        <h1 className={styles.brandName} aria-label="Slitherlink 슬리더 링크">
           <LogoIcon className={buttonStyles.icon} />
           <span className={styles.title}>Slitherlink</span>
-        </span>
+        </h1>
         <button
           type="button"
           className={`${buttonStyles.button} ${buttonStyles.ghost} ${buttonStyles.iconOnly}`}

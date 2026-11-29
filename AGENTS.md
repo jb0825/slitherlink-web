@@ -423,6 +423,8 @@ src/
     pack.ts        # 문제 묶음 형식·재검증 (§5.5)
     generator/     # 루프 생성, 힌트 제거
     solver/        # 해 개수 세기, 논리 기법
+  seo/
+    site.ts        # 사이트 주소·제목·설명·FAQ, JSON-LD·llms.txt 생성 (순수 함수, §7.3)
   worker/
     generator.worker.ts
     protocol.ts    # 요청/응답 메시지, Worker 메시지 처리(순수 함수)
@@ -454,6 +456,28 @@ tests/
 
 - `core/`는 DOM이나 React를 import하지 않는다. Node(스크립트)와 Worker에서 그대로 재사용해야 한다.
 - `src/app/`은 Next.js 라우트 전용이다. 게임 상태 store는 `src/state/`에 둔다(초기 문서의 `src/app/store.ts`에서 이동).
+
+
+### 7.3 검색 엔진·AI 검색 최적화 (2026-11-29)
+
+게임은 클라이언트 렌더링이라 정적 HTML에 본문이 거의 없다. 그래서 검색 엔진과 AI 검색·답변 엔진(ChatGPT, Claude, Perplexity 등)이
+읽을 정보는 아래 파일로 따로 제공한다. 문구·값은 `src/seo/site.ts` 한 곳에서 관리하고, 규칙 문구는 도움말(§3.10)과 같게 둔다.
+
+| 파일 | 출력 | 내용 |
+|---|---|---|
+| `src/app/layout.tsx` `metadata` | `<head>` | 제목·설명·키워드, canonical, Open Graph·Twitter 카드, robots |
+| `src/app/page.tsx` | `<script type="application/ld+json">`, `<noscript>` | schema.org `WebSite`·`WebApplication`/`VideoGame`·`FAQPage`. JS를 끈 환경에는 소개·규칙·FAQ |
+| `src/app/robots.ts` | `out/robots.txt` | 전체 허용. AI 크롤러(GPTBot, ClaudeBot, PerplexityBot 등)와 Naver Yeti·Daum은 이름으로도 허용 |
+| `src/app/sitemap.ts` | `out/sitemap.xml` | 페이지 하나(`/`) |
+| `src/app/llms.txt/route.ts` | `out/llms.txt` | LLM용 사이트 요약([llmstxt.org](https://llmstxt.org) 형식): 규칙·기능·FAQ |
+| `src/app/og.png/route.tsx` | `out/og.png` | 공유 미리보기 이미지 1200×630 (영문만, 한글 글꼴을 싣지 않음) |
+
+- **배포 주소**: 절대 주소가 필요한 값(canonical, og:url, sitemap)은 빌드 때 환경 변수 `NEXT_PUBLIC_SITE_URL`(하위 경로 포함 가능)로 정한다.
+  없으면 `http://localhost:3000`. 배포(t19)에서 반드시 설정한다.
+- 라우트 핸들러·메타데이터 파일은 정적 export를 위해 `export const dynamic = "force-static"`을 둔다.
+  `opengraph-image` 파일 규칙은 확장자 없는 파일을 내보내 정적 호스팅에서 Content-Type이 틀어질 수 있어 쓰지 않는다.
+- 문서의 `h1`은 사이드바 제목("Slitherlink") 하나다. 화면 제목(통계·도움말)은 `h2`.
+- 보이지 않는 텍스트를 화면에 숨겨 두는 방식(클로킹)은 쓰지 않는다. 정적 본문은 `<noscript>`와 구조화 데이터로만 준다.
 
 ---
 
