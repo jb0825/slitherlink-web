@@ -805,6 +805,7 @@ main (UI 수정까지 머지)
 - [x] 메타데이터: 제목·설명·키워드, canonical, Open Graph·Twitter 카드, robots (`src/seo/site.ts` 한 곳에서 관리)
 - [x] 구조화 데이터(JSON-LD): `WebSite`, `WebApplication`/`VideoGame`, `FAQPage`
 - [x] `robots.txt`(AI 크롤러·국내 검색 엔진 명시 허용), `sitemap.xml`, `llms.txt`, 공유 이미지 `og.png` — 모두 정적 export로 생성
+- [x] 검색어 '데블스플랜'·'울타리 치기': 제목·설명·키워드·FAQ에 사실 설명으로, 비공식·무관 문장과 함께 (§7.3)
 - [x] JS를 끈 환경용 `<noscript>` 소개·규칙·FAQ, 사이드바 제목을 문서의 `h1`로
 - [x] `tests/seo/site.test.ts`: 주소 정규화, JSON-LD 구성·이스케이프, llms.txt 형식
 - [x] 정적 빌드(`out/`)에서 산출물·메타 태그 확인, 데스크톱·375×812 레이아웃 변화 없음

@@ -7,6 +7,8 @@ import {
   faqs,
   jsonLdScript,
   normalizeSiteUrl,
+  SITE_DESCRIPTION,
+  UNAFFILIATED_NOTE,
 } from "@/seo/site";
 
 describe("site URL", () => {
@@ -60,5 +62,18 @@ describe("llms.txt", () => {
   it("활성 크기를 모두 적고 사이트 주소를 링크한다", () => {
     for (const s of SIZES.filter((x) => x.enabled)) expect(txt).toContain(`${s.n}×${s.n}`);
     expect(txt).toContain("(https://a.example/)");
+  });
+});
+
+describe("방송 이름(데블스 플랜) 표기", () => {
+  it("방송 이름을 쓰는 FAQ 답과 llms.txt에는 비공식·무관 문장이 함께 있다", () => {
+    const mentions = faqs().filter((f) => f.answer.includes("데블스 플랜"));
+    expect(mentions.length).toBeGreaterThan(0);
+    for (const f of mentions) expect(f.answer).toContain(UNAFFILIATED_NOTE);
+    expect(buildLlmsTxt()).toContain(UNAFFILIATED_NOTE);
+  });
+
+  it("설명은 공식 게임이라고 말하지 않는다", () => {
+    expect(SITE_DESCRIPTION).not.toMatch(/공식/);
   });
 });

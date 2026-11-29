@@ -21,11 +21,19 @@ export function absoluteUrl(path: string, base: string = SITE_URL): string {
 }
 
 export const SITE_NAME = "Slitherlink";
-export const SITE_TITLE = "슬리더 링크 (Slitherlink) — 무료 온라인 논리 퍼즐";
+export const SITE_TITLE = "슬리더 링크 (Slitherlink) — 데블스 플랜 '울타리 치기' 퍼즐 무료 온라인";
 export const SITE_DESCRIPTION =
   "정답이 하나뿐인 슬리더 링크(Slitherlink) 퍼즐을 브라우저에서 무료로 풀어 보세요. " +
   "5×5부터 30×30까지 여섯 가지 크기, 쉬움·어려움 난이도, 다크 모드, 진행 상황 자동 저장을 지원합니다. " +
+  "넷플릭스 예능 '데블스 플랜'의 '울타리 치기'로 알려진 퍼즐입니다. " +
   "설치·회원가입 없이 PC와 모바일에서 바로 플레이할 수 있습니다.";
+
+/**
+ * 방송 이름은 "이 퍼즐이 어디서 알려졌는지"를 밝히는 사실 설명으로만 쓴다.
+ * 공식 게임·제휴로 보이지 않게, 이름을 쓰는 곳(FAQ·llms.txt)에는 무관하다는 문장을 함께 둔다.
+ */
+export const UNAFFILIATED_NOTE =
+  "이 사이트는 개인이 만든 비공식 게임이며 넷플릭스 및 '데블스 플랜' 제작사와 관련이 없습니다.";
 export const SITE_KEYWORDS = [
   "슬리더 링크",
   "슬리더링크",
@@ -33,6 +41,11 @@ export const SITE_KEYWORDS = [
   "Slither Link",
   "Loop the Loop",
   "Fences",
+  "데블스플랜",
+  "데블스 플랜",
+  "데블스플랜 게임",
+  "울타리 치기",
+  "울타리치기",
   "논리 퍼즐",
   "퍼즐 게임",
   "두뇌 게임",
@@ -77,6 +90,14 @@ export function faqs(): Faq[] {
         "Loop the Loop, Fences라고도 부릅니다.",
     },
     {
+      question: "데블스 플랜에 나온 '울타리 치기'와 같은 퍼즐인가요?",
+      answer:
+        "네. 넷플릭스 예능 '데블스 플랜'의 '울타리 치기'로 알려진 퍼즐이 슬리더 링크입니다. " +
+        "점을 이어 하나의 울타리(루프)를 치고, 칸의 숫자만큼 그 칸의 변을 울타리가 지나가게 하는 규칙이 같습니다. " +
+        "방송처럼 다른 사람과 경쟁하지 않고 혼자 크기와 난이도를 골라 연습할 수 있습니다. " +
+        UNAFFILIATED_NOTE,
+    },
+    {
       question: "슬리더 링크의 규칙은 무엇인가요?",
       answer: RULES.join(" "),
     },
@@ -118,7 +139,7 @@ export function buildJsonLd(base: string = SITE_URL): object {
         "@id": `${url}#website`,
         url,
         name: SITE_NAME,
-        alternateName: ["슬리더 링크", "슬리더링크"],
+        alternateName: ["슬리더 링크", "슬리더링크", "울타리 치기"],
         description: SITE_DESCRIPTION,
         inLanguage: "ko",
       },
@@ -127,7 +148,7 @@ export function buildJsonLd(base: string = SITE_URL): object {
         "@id": `${url}#app`,
         url,
         name: SITE_NAME,
-        alternateName: "슬리더 링크",
+        alternateName: ["슬리더 링크", "울타리 치기"],
         description: SITE_DESCRIPTION,
         inLanguage: "ko",
         applicationCategory: "GameApplication",
