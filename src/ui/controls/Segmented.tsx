@@ -39,7 +39,7 @@ export function Segmented<T extends string | number>({
   /** 좁은 자리용으로 선택지 좌우 여백을 줄인다 */
   compact?: boolean;
   /**
-   * 모바일에서 작게: 767px 이하는 글자 --font-xs·여백 축소, 369px 이하는 아이콘만(글자는 aria-label·title로).
+   * 모바일에서 작게: 767px 이하는 글자 --font-xs·여백 축소, 조작 바 폭 335px 이하는 아이콘만(글자는 aria-label·title로).
    * 아이콘이 있는 선택지에만 쓴다 (하단 조작 바의 입력 모드 토글)
    */
   responsive?: boolean;
