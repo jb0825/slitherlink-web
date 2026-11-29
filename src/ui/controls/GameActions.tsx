@@ -9,7 +9,8 @@ import { ModeToggle } from "./ModeToggle";
 
 /**
  * 하단 조작 바 (§10.3): 왼쪽에 선 그리기/X 그리기 토글, 오른쪽에 "되돌리기"(§3.12)·"정답 확인"(§3.5)·"초기화"(§3.6).
- * 모바일에서 엄지가 닿도록 보드 아래에 두고, 한 줄에 들어가도록 오른쪽 버튼은 아이콘만 보인다.
+ * 오른쪽 세 버튼은 테두리 하나로 묶고 세로선으로 나눈다. 모바일에서 엄지가 닿도록 보드 아래에 두고,
+ * 한 줄에 들어가도록 오른쪽 버튼은 아이콘만, 모드 토글은 작게 보인다.
  * 종료된 퍼즐(cleared/revealed)이면 토글·되돌리기·정답 확인을 비활성화하고, "초기화" 자리는 "다시 풀기"(§3.11)로 바뀐다.
  */
 export function GameActions({
@@ -41,7 +42,7 @@ export function GameActions({
   return (
     <div className={gameStyles.controls} role="group" aria-label="조작">
       <ModeToggle mode={mode} onChange={onModeChange} disabled={locked} />
-      <div className={gameStyles.actions}>
+      <div className={gameStyles.actionGroup}>
         <ActionButton
           label="되돌리기"
           icon={<UndoIcon />}
@@ -79,7 +80,7 @@ function ActionButton({
   return (
     <button
       type="button"
-      className={`${buttonStyles.button} ${buttonStyles.iconOnlyMobile}`}
+      className={`${buttonStyles.button} ${buttonStyles.ghost} ${buttonStyles.iconOnlyMobile}`}
       aria-label={label}
       title={label}
       disabled={disabled}

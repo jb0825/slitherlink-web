@@ -25,6 +25,7 @@ export function Segmented<T extends string | number>({
   onChange,
   disabled = false,
   compact = false,
+  responsive = false,
   className,
 }: {
   /** 라디오 name. 페이지 안에서 고유해야 한다 */
@@ -37,13 +38,18 @@ export function Segmented<T extends string | number>({
   disabled?: boolean;
   /** 좁은 자리용으로 선택지 좌우 여백을 줄인다 */
   compact?: boolean;
+  /**
+   * 모바일에서 작게: 767px 이하는 글자 --font-xs·여백 축소, 조작 바 폭 335px 이하는 아이콘만(글자는 aria-label·title로).
+   * 아이콘이 있는 선택지에만 쓴다 (하단 조작 바의 입력 모드 토글)
+   */
+  responsive?: boolean;
   className?: string;
 }) {
   const index = options.findIndex((o) => o.value === value);
   const style = { "--count": options.length, "--index": Math.max(0, index) } as CSSProperties;
   return (
     <fieldset
-      className={`${styles.group} ${compact ? styles.compact : ""} ${className ?? ""}`}
+      className={`${styles.group} ${compact ? styles.compact : ""} ${responsive ? styles.responsive : ""} ${className ?? ""}`}
       disabled={disabled}
       style={style}
       data-empty={index < 0 || undefined}
@@ -51,19 +57,24 @@ export function Segmented<T extends string | number>({
       <legend className={styles.legend}>{legend}</legend>
       <span className={styles.thumb} aria-hidden="true" />
       {options.map((o) => (
-        <label key={o.value} className={styles.option}>
+        <label
+          key={o.value}
+          className={styles.option}
+          title={responsive ? (o.ariaLabel ?? o.label) : undefined}
+        >
           <input
             className={styles.input}
             type="radio"
             name={name}
             value={o.value}
             checked={value === o.value}
-            aria-label={o.ariaLabel}
+            // 글자가 숨을 수 있는 responsive에서는 이름을 늘 aria-label로 준다
+            aria-label={o.ariaLabel ?? (responsive ? o.label : undefined)}
             onChange={() => onChange(o.value)}
           />
           <span className={styles.label}>
             {o.icon && <span className={buttonStyles.icon}>{o.icon}</span>}
-            {o.label}
+            <span className={styles.text}>{o.label}</span>
           </span>
         </label>
       ))}

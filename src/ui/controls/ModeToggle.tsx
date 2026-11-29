@@ -10,7 +10,7 @@ const OPTIONS: readonly SegmentedOption<InputMode>[] = [
   { value: "cross", label: "그리기", icon: <CrossIcon />, ariaLabel: "X 그리기" },
 ];
 
-/** 선 그리기 / X 그리기 입력 모드 토글 (§3.1) */
+/** 선 그리기 / X 그리기 입력 모드 토글 (§3.1). 모바일에서는 작게, 아주 좁으면 아이콘만 (§10.3) */
 export function ModeToggle({
   mode,
   onChange,
@@ -28,6 +28,7 @@ export function ModeToggle({
       value={mode}
       onChange={onChange}
       disabled={disabled}
+      responsive
     />
   );
 }

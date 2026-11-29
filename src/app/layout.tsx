@@ -4,6 +4,7 @@ import "@/ui/theme/tokens.css";
 import "./globals.css";
 import { THEME_INIT_SCRIPT } from "@/ui/theme/theme";
 import { ThemeSync } from "@/ui/theme/ThemeSync";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/seo/site";
 
 /**
  * 기본 글꼴: Noto Sans KR (가변 글꼴, 100~900). 빌드 때 내려받아 정적 파일로 함께 배포하므로
@@ -16,9 +17,44 @@ const notoSansKr = Noto_Sans_KR({
   variable: "--font-sans",
 });
 
+// 검색 엔진·공유 미리보기 메타데이터. 값은 src/seo/site.ts 한 곳에서 관리한다.
+const OG_IMAGE = {
+  url: "./og.png",
+  width: 1200,
+  height: 630,
+  alt: "Slitherlink — 슬리더 링크 논리 퍼즐",
+  type: "image/png",
+};
+
 export const metadata: Metadata = {
-  title: "Slitherlink",
-  description: "유일해가 보장된 슬리더 링크 퍼즐",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: SITE_KEYWORDS,
+  category: "games",
+  alternates: { canonical: "./" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: "./",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
