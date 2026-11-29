@@ -21,6 +21,28 @@
   padding: 0 var(--space-2);
 }
 
+/*
+ * 모바일 축소 (responsive): 하단 조작 바가 작은 화면에서도 한 줄에 들어가도록.
+ * 767px 이하는 글자·여백을 줄이고, 369px 이하는 아이콘만 남긴다(이름은 input의 aria-label).
+ */
+@media (max-width: 767px) {
+  .responsive .label {
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    font-size: var(--font-xs);
+  }
+}
+
+@media (max-width: 369px) {
+  .responsive .label {
+    padding: 0;
+  }
+
+  .responsive .text {
+    display: none;
+  }
+}
+
 /* 화면에서는 숨기되 스크린 리더에는 그룹 이름으로 읽힌다 */
 .legend {
   position: absolute;
