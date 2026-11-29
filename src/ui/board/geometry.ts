@@ -17,6 +17,12 @@ export const CROSS_WIDTH = 0.05;
 export const DOT_RADIUS = 0.085;
 /** 힌트 숫자 크기 (셀 크기의 약 60%, §10.2) */
 export const CLUE_FONT_SIZE = 0.6;
+/**
+ * 숫자를 그릴 때 글자 크기를 이만큼 키워 그리고 transform으로 다시 줄인다.
+ * Safari(WebKit)는 1보다 작은 글자 크기(보드 좌표 0.6)에서 dominant-baseline 계산이 어긋나
+ * 숫자가 칸 위쪽으로 치우친다. 정상 크기(60)로 그리면 Chrome·Safari 모두 가운데에 온다.
+ */
+export const CLUE_TEXT_SCALE = 100;
 /** 탭과 드래그 구분 임계값 (CSS px, §8) */
 export const TAP_SLOP_PX = 8;
 

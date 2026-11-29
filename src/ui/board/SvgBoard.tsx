@@ -5,6 +5,7 @@ import { NONE, type Grid } from "@/core/grid";
 import { EdgeState, type EdgeStates } from "@/core/types";
 import {
   CLUE_FONT_SIZE,
+  CLUE_TEXT_SCALE,
   CROSS_HALF,
   CROSS_WIDTH,
   DOT_RADIUS,
@@ -146,9 +147,9 @@ const Clues = memo(function Clues({
       <g key={cell} data-clue-status={cleared ? "cleared" : status}>
         <text
           className={cleared ? CLEARED_CLASS : STATUS_CLASS[status]}
-          x={c + 0.5}
-          y={r + 0.5}
-          fontSize={CLUE_FONT_SIZE}
+          // 칸 가운데로 옮긴 뒤 줄인다. 글자는 CLUE_TEXT_SCALE배 크게 그린다 (Safari 기준선, geometry.ts)
+          transform={`translate(${c + 0.5} ${r + 0.5}) scale(${1 / CLUE_TEXT_SCALE})`}
+          fontSize={CLUE_FONT_SIZE * CLUE_TEXT_SCALE}
           textAnchor="middle"
           dominantBaseline="central"
         >
