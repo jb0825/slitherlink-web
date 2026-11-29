@@ -123,7 +123,8 @@ const STATUS_CLASS = {
 /** 클리어한 퍼즐은 모든 숫자를 클리어 색(초록)으로 표시한다 */
 const CLEARED_CLASS = `${styles.clue} ${styles.cleared}`;
 
-function Clues({
+/** hover·확대·이동 때는 숫자가 바뀌지 않으므로 memo로 건너뛴다(30×30은 숫자 약 300개, t15-3) */
+const Clues = memo(function Clues({
   grid,
   clues,
   statuses,
@@ -157,4 +158,4 @@ function Clues({
     );
   }
   return <g data-layer="clues">{out}</g>;
-}
+});

@@ -3,7 +3,8 @@
  * - 데스크톱·태블릿(768px 이상): 좌측 사이드바. data-sidebar로 펼침/접힘을 정한다(값이 없으면 펼침).
  *   내비게이션 아이콘은 펼침·접힘 모두 같은 x 위치(왼쪽 여백 --space-3)에 있어 접어도 흔들리지 않는다.
  * - 모바일(767px 이하): 사이드바가 화면 위쪽 가로 막대(상단 바)가 된다. 메뉴는 아이콘만 보이고
- *   접기/펼치기는 없다(data-sidebar 무시).
+ *   접기/펼치기는 없다(data-sidebar 무시). 크기 메뉴가 6개라 한 줄에 들어가지 않으므로(t15)
+ *   두 줄로 둔다: 위 = 로고 | 통계·도움말·테마, 아래 = 크기 메뉴(폭을 나눠 채움).
  */
 
 .app {
@@ -112,11 +113,6 @@
   white-space: nowrap;
 }
 
-/* 크기 ↔ 통계·도움말 구분선: 좌측 사이드바에서는 두 묶음이 위·아래로 떨어져 있어 쓰지 않는다 */
-.navDivider {
-  display: none;
-}
-
 /* 통계·도움말 묶음: 사이드바 아래쪽(테마 선택 바로 위) */
 .navBottom {
   margin-top: auto;
@@ -167,7 +163,7 @@
   }
 }
 
-/* 모바일: 상단 바 — 왼쪽 로고, 가운데~오른쪽 크기·통계 메뉴, 맨 오른쪽 테마 */
+/* 모바일: 상단 바 두 줄 — 위 줄 왼쪽 로고·오른쪽 통계·도움말·테마, 아래 줄 크기 메뉴 */
 @media (max-width: 767px) {
   .app {
     flex-direction: column;
@@ -175,6 +171,7 @@
 
   .sidebar {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
     width: auto;
@@ -203,7 +200,6 @@
   .navList {
     flex-direction: row;
     align-items: center;
-    margin-left: auto;
   }
 
   .navItem {
@@ -213,17 +209,23 @@
     padding: 0;
   }
 
-  .navDivider {
-    display: block;
-    flex: none;
-    width: 1px;
-    height: var(--space-5);
-    background: var(--color-border);
+  /* 크기 메뉴: 아래 줄 전체, 항목이 폭을 나눠 갖는다 (DOM 순서는 사이드바와 같이 크기 → 통계) */
+  .navList:not(.navBottom) {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .navList:not(.navBottom) > li {
+    flex: 1;
+  }
+
+  .navList:not(.navBottom) .navItem {
+    width: 100%;
   }
 
   .navBottom {
     margin-top: 0;
-    margin-left: 0;
+    margin-left: auto;
   }
 
   .whenCollapsed {

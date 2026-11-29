@@ -17,7 +17,7 @@ export interface PuzzleSourceConfig {
 export interface SizeConfig {
   /** 한 변의 칸 수 (N×N) */
   readonly n: number;
-  /** 사용자에게 노출 여부. 1차는 5·7·10만 활성 */
+  /** 사용자에게 노출 여부 (t15에서 12·15·30 활성) */
   readonly enabled: boolean;
   /** 문제 공급 방식 */
   readonly source: PuzzleSourceConfig;
@@ -29,10 +29,10 @@ export const SIZES: readonly SizeConfig[] = [
   { n: 5, enabled: true, source: PACK_THEN_RUNTIME },
   { n: 7, enabled: true, source: PACK_THEN_RUNTIME },
   { n: 10, enabled: true, source: PACK_THEN_RUNTIME },
-  { n: 12, enabled: false, source: PACK_THEN_RUNTIME },
-  { n: 15, enabled: false, source: PACK_THEN_RUNTIME },
-  // 30×30은 런타임 생성이 느려 묶음만 쓴다 (§5.4)
-  { n: 30, enabled: false, source: { pack: true, runtime: false } },
+  { n: 12, enabled: true, source: PACK_THEN_RUNTIME },
+  { n: 15, enabled: true, source: PACK_THEN_RUNTIME },
+  // 30×30은 런타임 생성이 느려(어려움 데스크톱 약 4초, 모바일은 그 몇 배) 묶음만 돌려 쓴다 (§5.4, t15-1)
+  { n: 30, enabled: true, source: { pack: true, runtime: false } },
 ];
 
 export const DIFFICULTIES: readonly Difficulty[] = ["easy", "hard"];

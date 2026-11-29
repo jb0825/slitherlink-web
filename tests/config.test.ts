@@ -11,15 +11,9 @@ import {
 } from "@/core/config";
 
 describe("크기·난이도 설정 (§8)", () => {
-  it("1차 크기 5·7·10만 활성화되어 있다", () => {
-    expect(enabledSizes()).toEqual([5, 7, 10]);
-  });
-
-  it("2차 크기 12·15·30은 목록에 있지만 비활성이다", () => {
-    for (const n of [12, 15, 30]) {
-      expect(SIZES.some((s) => s.n === n)).toBe(true);
-      expect(isEnabledSize(n)).toBe(false);
-    }
+  it("5·7·10·12·15·30이 모두 활성화되어 있다 (t15)", () => {
+    expect(enabledSizes()).toEqual([5, 7, 10, 12, 15, 30]);
+    expect(SIZES.every((s) => s.enabled)).toBe(true);
   });
 
   it("목록에 없는 크기는 비활성이다", () => {
@@ -39,8 +33,9 @@ describe("크기·난이도 설정 (§8)", () => {
     expect(isDifficulty(DEFAULT_DIFFICULTY)).toBe(true);
   });
 
-  it("크기별 공급 방식 (§5.5): 1차 크기는 묶음 → 런타임, 30은 묶음만", () => {
-    for (const n of [5, 7, 10]) expect(puzzleSource(n)).toEqual({ pack: true, runtime: true });
+  it("크기별 공급 방식 (§5.5): 30을 뺀 크기는 묶음 → 런타임, 30은 묶음만", () => {
+    for (const n of [5, 7, 10, 12, 15])
+      expect(puzzleSource(n)).toEqual({ pack: true, runtime: true });
     expect(puzzleSource(30)).toEqual({ pack: true, runtime: false });
     expect(puzzleSource(6)).toEqual({ pack: false, runtime: true });
   });

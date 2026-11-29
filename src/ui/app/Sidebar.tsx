@@ -11,7 +11,7 @@ import type { View } from "./view";
 export type { View };
 
 /**
- * 좌측 사이드바 내비게이션: 크기(5×5·7×7·10×10, §8 활성 크기)와 통계·도움말 메뉴, 테마 선택.
+ * 좌측 사이드바 내비게이션: 크기(§8 활성 크기, 5×5~30×30)와 통계·도움말 메뉴, 테마 선택.
  * 접으면 아이콘만 보인다. 펼침/접힘 모양은 App의 data-sidebar와 CSS가 정한다
  * (값이 없으면 화면 폭에 따라: 데스크톱 펼침, 모바일 접힘).
  */
@@ -64,9 +64,6 @@ export function Sidebar({
           />
         ))}
       </ul>
-
-      {/* 모바일 상단 바에서만 보이는 크기 ↔ 통계·도움말 구분선 */}
-      <div className={styles.navDivider} aria-hidden="true" />
 
       {/* 통계·도움말: 좌측 사이드바에서는 아래쪽(테마 위)에 둔다 */}
       <ul className={`${styles.navList} ${styles.navBottom}`}>
