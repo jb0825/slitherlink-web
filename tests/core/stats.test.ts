@@ -39,7 +39,7 @@ describe("통계 기본 연산 (§12.3)", () => {
     let s = recordPlay(emptyStats(), 5, "easy");
     s = recordPlay(s, 7, "hard");
     s = recordClear(s, 7, "hard");
-    s = recordPlay(s, 30, "easy"); // 비활성 크기
+    s = recordPlay(s, 30, "easy"); // 주어진 목록에 없는 크기
     expect(totalCounts(s, [5, 7, 10])).toEqual({ played: 2, cleared: 1 });
   });
 });

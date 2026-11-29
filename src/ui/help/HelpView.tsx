@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { enabledSizes } from "@/core/config";
 import { NONE } from "@/core/grid";
 import { boardExtent } from "@/ui/board/geometry";
 import { SvgBoard } from "@/ui/board/SvgBoard";
@@ -31,6 +32,13 @@ import styles from "./HelpView.module.css";
 // 예시 보드는 바뀌지 않으므로 모듈을 불러올 때 한 번만 만든다
 const RULE_EXAMPLES = ruleExamples();
 const CLUE_EXAMPLES = clueColorExamples();
+
+/** 크기 메뉴 설명의 범위: "5×5~30×30" (활성 크기의 처음과 끝, §8) */
+const SIZES = enabledSizes();
+const sizeRange =
+  SIZES.length > 1
+    ? `${SIZES[0]}×${SIZES[0]}~${SIZES.at(-1)}×${SIZES.at(-1)}`
+    : `${SIZES[0]}×${SIZES[0]}`;
 
 /**
  * 도움말 화면 (§3.10): 게임 규칙, 조작, 숫자 색, 버튼 설명.
@@ -109,8 +117,8 @@ export function HelpView() {
         </h3>
         <ul className={styles.items}>
           <Item icon={<SizeIcon n={5} />} name="크기 메뉴">
-            메뉴에서 크기(5×5·7×7·10×10)를 고르면 그 크기의 새 게임을 시작합니다. 난이도는 쉬움,
-            입력 모드는 선 그리기로 돌아갑니다.
+            메뉴에서 크기({sizeRange})를 고르면 그 크기의 새 게임을 시작합니다. 난이도는 쉬움, 입력
+            모드는 선 그리기로 돌아갑니다.
           </Item>
           <Item chip="쉬움 · 어려움" name="난이도">
             쉬움은 기본 추론만으로, 어려움은 더 깊은 추론이 있어야 풀립니다. 고르면 그 난이도로 새
@@ -141,9 +149,9 @@ export function HelpView() {
             icons={[<ZoomOutIcon key="o" />, <ZoomInIcon key="i" />, <FitIcon key="f" />]}
             name="축소·확대·맞춤"
           >
-            칸이 작아 누르기 어려운 화면(작은 화면의 10×10 등)에서만 보드 아래에 나옵니다. 두
-            손가락으로 벌리거나 마우스 휠로도 확대하고, 확대한 보드는 끌어서 옮깁니다. 맞춤은 보드
-            전체를 다시 보여 줍니다.
+            칸이 작아 누르기 어려운 화면(작은 화면의 10×10, 큰 크기 등)에서만 보드 아래에 나옵니다.
+            두 손가락으로 벌리거나 마우스 휠로도 확대하고, 확대한 보드는 끌어서 옮깁니다. 맞춤은
+            보드 전체를 다시 보여 줍니다.
           </Item>
           <Item icon={<ChartIcon />} name="통계">
             크기·난이도별 플레이 횟수와 클리어 횟수를 봅니다.

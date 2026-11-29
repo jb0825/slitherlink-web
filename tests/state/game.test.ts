@@ -37,8 +37,8 @@ describe("설정", () => {
     const s = { size: 10, difficulty: "hard", mode: "cross" };
     expect(parseSettings(s)).toEqual(s);
   });
-  it("항목별로 잘못된 값만 기본값 (비활성 크기 포함)", () => {
-    expect(parseSettings({ size: 30, difficulty: "x", mode: "line" })).toEqual(DEFAULT_SETTINGS);
+  it("항목별로 잘못된 값만 기본값 (목록에 없는 크기 포함)", () => {
+    expect(parseSettings({ size: 20, difficulty: "x", mode: "line" })).toEqual(DEFAULT_SETTINGS);
     expect(parseSettings({ size: 7 })).toEqual({ ...DEFAULT_SETTINGS, size: 7 });
   });
   it.each([null, 1, "a", [1]])("객체가 아니면 손상(null): %s", (v) => {
