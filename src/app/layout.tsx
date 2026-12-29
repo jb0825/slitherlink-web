@@ -22,7 +22,7 @@ const OG_IMAGE = {
   url: "./og.png",
   width: 1200,
   height: 630,
-  alt: "Slitherlink — 슬리더 링크 논리 퍼즐",
+  alt: "슬리더 링크 — 선을 이어 하나의 고리를 완성하는 논리 퍼즐. 7×7 보드를 푸는 화면",
   type: "image/png",
 };
 

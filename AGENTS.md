@@ -471,7 +471,7 @@ tests/
 | `src/app/robots.ts` | `out/robots.txt` | 전체 허용. AI 크롤러(GPTBot, ClaudeBot, PerplexityBot 등)와 Naver Yeti·Daum은 이름으로도 허용 |
 | `src/app/sitemap.ts` | `out/sitemap.xml` | 페이지 하나(`/`) |
 | `src/app/llms.txt/route.ts` | `out/llms.txt` | LLM용 사이트 요약([llmstxt.org](https://llmstxt.org) 형식): 규칙·기능·FAQ |
-| `src/app/og.png/route.tsx` | `out/og.png` | 공유 미리보기 이미지 1200×630 (영문만, 한글 글꼴을 싣지 않음) |
+| `public/og.png` | `out/og.png` | 공유 미리보기 이미지 1200×630: 한글 제목 + 실제 7×7 플레이 화면 캡처(라이트). 코드로 만들던 영문 이미지를 대체한 정적 파일이라, 보드 모양이나 문구가 바뀌면 다시 만든다(2026-12-29) |
 | `src/app/icon.svg`, `src/app/favicon.ico` | `<head>` 아이콘 | 사이드바 로고(`LogoIcon`)와 같은 모양. svg는 시스템 다크 모드에 맞춰 색이 바뀌고, ico(16·32·48)는 svg를 못 쓰는 환경용 |
 
 - **배포 주소**: 절대 주소가 필요한 값(canonical, og:url, sitemap)은 빌드 때 환경 변수 `NEXT_PUBLIC_SITE_URL`(하위 경로 포함 가능)로 정한다.
