@@ -12,7 +12,7 @@
   margin: 0 auto;
 }
 
-/* 섹션(규칙·조작·숫자 색·버튼): 위아래 여백 + 위쪽 구분선 */
+/* 섹션(규칙·조작·숫자 색·버튼·개발자): 위아래 여백 + 위쪽 구분선 */
 .section {
   display: flex;
   flex-direction: column;
@@ -47,6 +47,17 @@
   color: var(--color-text-muted);
   font-size: var(--font-sm);
   line-height: 1.5;
+}
+
+/* 개발자 이메일·사이트 링크 */
+.link {
+  color: var(--color-accent);
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* 예시 보드 묶음: 데스크톱 4열, 모바일 2열 */

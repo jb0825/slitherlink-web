@@ -26,6 +26,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from "@/ui/icons/Icons";
+import { DEVELOPER_EMAIL, DEVELOPER_SITE_LABEL, DEVELOPER_SITE_URL } from "./contact";
 import { clueColorExamples, ruleExamples, type ExampleBoard } from "./examples";
 import styles from "./HelpView.module.css";
 
@@ -41,7 +42,7 @@ const sizeRange =
     : `${SIZES[0]}×${SIZES[0]}`;
 
 /**
- * 도움말 화면 (§3.10): 게임 규칙, 조작, 숫자 색, 버튼 설명.
+ * 도움말 화면 (§3.10): 게임 규칙, 조작, 숫자 색, 버튼 설명, 개발자 연락처.
  * 예시 보드는 게임 보드와 같은 SvgBoard를 읽기 전용으로 쓰고, 버튼 설명은 실제 버튼과 같은 아이콘을 쓴다.
  * 폭·간격은 통계 화면과 같다(--size-content에서 멈추고 가운데).
  */
@@ -172,6 +173,29 @@ export function HelpView() {
         <p className={styles.note}>
           진행 중인 퍼즐에 선이나 X가 있을 때 새 게임·크기·난이도를 바꾸면 한 번 확인합니다.
           통계·도움말을 보는 동안 시간은 멈추고, 게임 화면으로 돌아오면 이어서 풉니다.
+        </p>
+      </section>
+
+      <section className={styles.section} aria-labelledby="help-developer">
+        <h3 id="help-developer" className={styles.sectionTitle}>
+          개발자
+        </h3>
+        <p className={styles.note}>
+          문의나 의견은 이메일로 보내 주세요:{" "}
+          <a className={styles.link} href={`mailto:${DEVELOPER_EMAIL}`}>
+            {DEVELOPER_EMAIL}
+          </a>
+        </p>
+        <p className={styles.note}>
+          개발자 사이트:{" "}
+          <a
+            className={styles.link}
+            href={DEVELOPER_SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {DEVELOPER_SITE_LABEL}
+          </a>
         </p>
       </section>
     </article>

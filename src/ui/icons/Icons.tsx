@@ -168,7 +168,7 @@ export function SystemIcon(props: IconProps) {
   );
 }
 
-/** 로고: 닫힌 루프 */
+/** 로고: 닫힌 루프. 파비콘(src/app/icon.svg, favicon.ico)도 같은 모양이라 바꾸면 함께 바꾼다 */
 export function LogoIcon(props: IconProps) {
   return (
     <Svg {...props}>
